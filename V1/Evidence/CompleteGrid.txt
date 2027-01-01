@@ -1,0 +1,29 @@
+RectangleAudit.labelled_optimal_root (m : ℕ) (hm : 11 ≤ m) :
+  Tendsto (fun n => ↑{x | Grid.best x}.card ^ (1 / ↑n)) atTop (𝓝 ((3 + 2 * √2) ^ (1 / 5)))
+RectangleAudit.labelled_layer_root (m j : ℕ) (hm : 11 ≤ m) :
+  Tendsto (fun n => ↑(Grid.number m n j) ^ (1 / ↑n)) atTop (𝓝 ((3 + 2 * √2) ^ (1 / 5)))
+RectangleAudit.labelled_weight (m n : ℕ) (h : 14 ≤ m ∧ 470 ≤ n ∨ 470 ≤ m ∧ 14 ≤ n) (x : Grid.Filling m n) :
+  Grid.best x ↔
+    Grid.dominates x ∧ Grid.mass x = (2 * m * n + 2 * m + 2 * n) / 5 - if m % 5 = 4 ∧ n % 5 = 4 then 1 else 0
+'RectangleAudit.labelled_optimal_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangleAudit.labelled_layer_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangleAudit.labelled_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+RectangleAudit.grid_optimum (m : ℕ) (hm : 11 ≤ m) :
+  Tendsto (fun n => ↑(A m 0 n) ^ (1 / ↑n)) atTop (𝓝 ((3 + 2 * √2) ^ (1 / 5)))
+RectangleAudit.grid_roots (m j : ℕ) (hm : 11 ≤ m) :
+  Tendsto (fun n => ↑(A m j n) ^ (1 / ↑n)) atTop (𝓝 ((3 + 2 * √2) ^ (1 / 5)))
+RectangleAudit.grid_weight_both (m n : ℕ) (h : 14 ≤ m ∧ 470 ≤ n ∨ 470 ≤ m ∧ 14 ≤ n) :
+  G m n = (2 * m * n + 2 * m + 2 * n) / 5 - if m % 5 = 4 ∧ n % 5 = 4 then 1 else 0
+RectangleAudit.grid_count_bounds (m j : ℕ) (hm : 14 ≤ m) :
+  ∃ c C k,
+    0 < c ∧
+      0 < C ∧ ∀ᶠ (n : ℕ) in atTop, c * ↑n ^ j * Growth.rho ^ n ≤ ↑(A m j n) ∧ ↑(A m j n) ≤ C * ↑n ^ k * Growth.rho ^ n
+RectangleAudit.grid_lower (m n j : ℕ) (hm : 14 ≤ m) (hn : 470 ≤ n) (hj : 2 * j + 2 ≤ n) :
+  1 / (4 * Growth.rho ^ 19) / (2 ^ j * ↑j.factorial) * ↑n ^ j * Growth.rho ^ n ≤ ↑(A m j n)
+'RectangleAudit.grid_optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangleAudit.grid_roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangleAudit.grid_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangleAudit.grid_weight_both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangleAudit.grid_binomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangleAudit.grid_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangleAudit.grid_count_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]

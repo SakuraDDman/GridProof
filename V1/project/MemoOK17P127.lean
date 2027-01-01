@@ -1,0 +1,685 @@
+import MemoWords
+import MemoDB17P127
+namespace RectangleAudit.Double.Rapid.DB17
+open RectangleAudit.Double.Rapid
+noncomputable section
+set_option Elab.async false
+set_option maxRecDepth 30000
+set_option maxHeartbeats 800000000
+theorem ok44788 : complete 17 x44788 := fromValid x44788 (by decide +kernel)
+theorem ok44793 : complete 17 x44793 := fromValid x44793 (by decide +kernel)
+private theorem quick44795 : headOK 17 x44795 := by
+  unfold x44795
+  rw [headOK]
+  apply words_ok 524317 1064878792858931512114921858870864160627577375341507121719400064325239739232519598073642461884750056098976644161869811092126009720832
+  · decide
+  · decide
+  · decide +kernel
+theorem ok44795 : complete 17 x44795 := fuse x44795 (by exact True.intro) (by exact True.intro) quick44795
+theorem ok44794 : complete 17 x44794 := fuse x44794 ok44793 ok44795 (centerOK x44794 (by decide +kernel))
+theorem ok44791 : complete 17 x44791 := fuse x44791 ok44788 ok44794 (centerOK x44791 (by decide +kernel))
+private theorem quick44797 : headOK 17 x44797 := by
+  unfold x44797
+  rw [headOK]
+  apply words_ok 1245251 195622719819298639184218329230173185231422930049146263276511836826993497657980730533241659256871805823763403887392443405991686931854482511838526778139502557164147209484498891339488769404072940520119727076528926716612786882946406050865789812229971067185658015585522340964886985911876500171421139803367672721440771
+  · decide
+  · decide
+  · decide +kernel
+theorem ok44797 : complete 17 x44797 := fuse x44797 (by exact True.intro) (by exact True.intro) quick44797
+private theorem quick44798 : headOK 17 x44798 := by
+  unfold x44798
+  rw [headOK]
+  apply words_ok 655401 120709574433471740359556619626812607039127271095606481193419686042251665256267516662174901475770158734842126314142786704592886910283500225289912181823045632
+  · decide
+  · decide
+  · decide +kernel
+theorem ok44798 : complete 17 x44798 := fuse x44798 ok44797 (by exact True.intro) quick44798
+theorem ok44800 : complete 17 x44800 := fromValid x44800 (by decide +kernel)
+private theorem quick44801 : headOK 17 x44801 := by
+  unfold x44801
+  rw [headOK]
+  apply words_ok 524317 84821854995787503912278933803657677573132009266648120165278201068973790618853855410454378913534223004827857053576651876794370
+  · decide
+  · decide
+  · decide +kernel
+theorem ok44801 : complete 17 x44801 := fuse x44801 ok44800 (by exact True.intro) quick44801
+theorem ok44799 : complete 17 x44799 := fuse x44799 ok44798 ok44801 (centerOK x44799 (by decide +kernel))
+private theorem quick44803 : headOK 17 x44803 := by
+  unfold x44803
+  rw [headOK]
+  apply words_ok 1245257 322146609767341400834949711044746676619935047147168726651728051342704976002067297109051912663859600034519089052943858201098446064476228410415834954502719967171987559813666070826484326413700101500717918414457745686935139980940104790388085372096571774966300335070296941315517982618816357747637774622557178695778304
+  · decide
+  · decide
+  · decide +kernel
+theorem ok44803 : complete 17 x44803 := fuse x44803 (by exact True.intro) (by exact True.intro) quick44803
+private theorem quick44804 : headOK 17 x44804 := by
+  unfold x44804
+  rw [headOK]
+  apply words_ok 720939 2281220308811097609320721687644692950413340552721038347536386469553928633190233148313890756691869885500121568069085041179861995169514734065129714269592380104360808547159526214072507976902508544
+  · decide
+  · decide
+  · decide +kernel
+theorem ok44804 : complete 17 x44804 := fuse x44804 ok44803 (by exact True.intro) quick44804
+theorem ok44806 : complete 17 x44806 := fromValid x44806 (by decide +kernel)
+private theorem quick44805 : headOK 17 x44805 := by
+  unfold x44805
+  rw [headOK]
+  apply words_ok 327699 1185710993900572742632695611933430577194805806403813692545769393738174449284284416
+  · decide
+  · decide
+  · decide +kernel
+theorem ok44805 : complete 17 x44805 := fuse x44805 ok44804 ok44806 quick44805
+private theorem quick44802 : headOK 17 x44802 := by
+  unfold x44802
+  rw [headOK]
+  apply words_ok 524317 1597058167013438108819506782620208423516307699348003448836516555833199005240262113835939700450317351352523188277645749254172157607939
+  · decide
+  · decide
+  · decide +kernel
+theorem ok44802 : complete 17 x44802 := fuse x44802 ok44799 ok44805 quick44802
+private theorem quick44796 : headOK 17 x44796 := by
+  unfold x44796
+  rw [headOK]
+  apply words_ok 1310797 25462982487149675176510263297518380367674470783643410822687465547401072806657794063242967077446837532533980941668885268677095386846072081411041820399134660993919444906349147824798409896686818654599613060389128290685376049585828058487359313593312910374038061724581952913689027393112633170141842545276533901390708633583682870508445556275427598512750597
+  · decide
+  · decide
+  · decide +kernel
+theorem ok44796 : complete 17 x44796 := fuse x44796 ok44791 ok44802 quick44796
+theorem ok44810 : complete 17 x44810 := fromValid x44810 (by decide +kernel)
+theorem ok44815 : complete 17 x44815 := fromValid x44815 (by decide +kernel)
+private theorem quick44817 : headOK 17 x44817 := by
+  unfold x44817
+  rw [headOK]
+  apply words_ok 1048631 30030104919512013697706920251110438403914058082253117352226853305618219864568644890995463019404388261547603575200763576714505366503976257001165313622447693380432320963091579869957149928131232092109934214510673932778886484450064295654878056790587812291608578
+  · decide
+  · decide
+  · decide +kernel
+theorem ok44817 : complete 17 x44817 := fuse x44817 (by exact True.intro) (by exact True.intro) quick44817
+theorem ok44816 : complete 17 x44816 := fuse x44816 ok44815 ok44817 (centerOK x44816 (by decide +kernel))
+theorem ok44813 : complete 17 x44813 := fuse x44813 ok44810 ok44816 (centerOK x44813 (by decide +kernel))
+theorem ok44824 : complete 17 x44824 := fromValid x44824 (by decide +kernel)
+private theorem quick44818 : headOK 17 x44818 := by
+  unfold x44818
+  rw [headOK]
+  apply words_ok 458777 293603685030974652033745954550025399303053181589490009764540692547875487973272854028481423312628941072760833
+  · decide
+  · decide
+  · decide +kernel
+theorem ok44818 : complete 17 x44818 := fuse x44818 ok44813 ok44824 quick44818
+private theorem quick44807 : headOK 17 x44807 := by
+  unfold x44807
+  rw [headOK]
+  apply words_ok 524317 1420213447317077017012022047569060616512460608205187246639989036528917657159419481779867005224875161865770705724984248651000705974272
+  · decide
+  · decide
+  · decide +kernel
+theorem ok44807 : complete 17 x44807 := fuse x44807 ok44796 ok44818 quick44807
+theorem ok44830 : complete 17 x44830 := fromValid x44830 (by decide +kernel)
+private theorem quick44831 : headOK 17 x44831 := by
+  unfold x44831
+  rw [headOK]
+  apply words_ok 524319 8187112100529095535347141764880388505005719888805265902646095775153955718643369310413398210303834221562021362857983606832101545055424348167
+  · decide
+  · decide
+  · decide +kernel
+theorem ok44831 : complete 17 x44831 := fuse x44831 ok44830 (by exact True.intro) quick44831
+theorem ok44833 : complete 17 x44833 := fromValid x44833 (by decide +kernel)
+private theorem quick44834 : headOK 17 x44834 := by
+  unfold x44834
+  rw [headOK]
+  apply words_ok 917557 6254112413944379921251530912354343784712816959957226752828416248178608088911897772672965221534500622686732070910187738214401959314422326884233614944198699743120385657047288096686718964378453897727008768558118902975391192484076532806346342401
+  · decide
+  · decide
+  · decide +kernel
+theorem ok44834 : complete 17 x44834 := fuse x44834 ok44833 (by exact True.intro) quick44834
+theorem ok44832 : complete 17 x44832 := fuse x44832 ok44831 ok44834 (centerOK x44832 (by decide +kernel))
+private theorem quick44836 : headOK 17 x44836 := by
+  unfold x44836
+  rw [headOK]
+  apply words_ok 1704037 965729296907617345363288123454347075206572269598430456169145870934075750503516635095997534021169942355545281042058553805843970524887253991430433379502766040968635196924868996189000044789929416678887939100340937516114813437495869010702193606171859735509801415916471958641420999801932137979861810387601407822168790453214983393689932077342755264898022439688663036280874802588662870786249386095355336133408441944570656542397630332325018468353
+  · decide
+  · decide
+  · decide +kernel
+theorem ok44836 : complete 17 x44836 := fuse x44836 (by exact True.intro) (by exact True.intro) quick44836
+theorem ok44837 : complete 17 x44837 := fuse x44837 ok44836 (by exact True.intro) (centerOK x44837 (by decide +kernel))
+private theorem quick44839 : headOK 17 x44839 := by
+  unfold x44839
+  rw [headOK]
+  apply words_ok 458775 173688244290655828451164736417975322848674538886005719325797709407131422162946
+  · decide
+  · decide
+  · decide +kernel
+theorem ok44839 : complete 17 x44839 := fuse x44839 (by exact True.intro) (by exact True.intro) quick44839
+private theorem quick44838 : headOK 17 x44838 := by
+  unfold x44838
+  rw [headOK]
+  apply words_ok 262161 119796377626726441217491925650768774830534225112924160
+  · decide
+  · decide
+  · decide +kernel
+theorem ok44838 : complete 17 x44838 := fuse x44838 ok44837 ok44839 quick44838
+private theorem quick44835 : headOK 17 x44835 := by
+  unfold x44835
+  rw [headOK]
+  apply words_ok 458777 43745014501772840329899169836287495917496240840336694576373938806948907509006660678989481368522588160
+  · decide
+  · decide
+  · decide +kernel
+theorem ok44835 : complete 17 x44835 := fuse x44835 ok44832 ok44838 quick44835
+theorem ok44841 : complete 17 x44841 := fromValid x44841 (by decide +kernel)
+private theorem quick44842 : headOK 17 x44842 := by
+  unfold x44842
+  rw [headOK]
+  apply words_ok 1114179 496345441848918480924006336396202325339362112507957806686421890286073538425348050627271891580370381297427675445747469748656144654551524364235602268329891819803980664504355271264976695408892067053416788428017321303262082745730994061161209522834006832533518826882325805405072130051
+  · decide
+  · decide
+  · decide +kernel
+theorem ok44842 : complete 17 x44842 := fuse x44842 ok44841 (by exact True.intro) quick44842
+theorem ok44845 : complete 17 x44845 := fromValid x44845 (by decide +kernel)
+theorem ok44843 : complete 17 x44843 := fuse x44843 ok44842 ok44845 (centerOK x44843 (by decide +kernel))
+private theorem quick44847 : headOK 17 x44847 := by
+  unfold x44847
+  rw [headOK]
+  apply words_ok 327699 1423663793822336670106284280750921522188858546277974351264942405221189773645053953
+  · decide
+  · decide
+  · decide +kernel
+theorem ok44847 : complete 17 x44847 := fuse x44847 (by exact True.intro) (by exact True.intro) quick44847
+theorem ok44848 : complete 17 x44848 := fuse x44848 ok44847 (by exact True.intro) (centerOK x44848 (by decide +kernel))
+theorem ok44850 : complete 17 x44850 := fromValid x44850 (by decide +kernel)
+theorem ok44849 : complete 17 x44849 := fuse x44849 ok44848 ok44850 (centerOK x44849 (by decide +kernel))
+private theorem quick44846 : headOK 17 x44846 := by
+  unfold x44846
+  rw [headOK]
+  apply words_ok 524317 1774941876329236057027943972984513801626028159044181525503958915056076141499607599524889257725686509193397921204607956758873948618754
+  · decide
+  · decide
+  · decide +kernel
+theorem ok44846 : complete 17 x44846 := fuse x44846 ok44843 ok44849 quick44846
+private theorem quick44840 : headOK 17 x44840 := by
+  unfold x44840
+  rw [headOK]
+  apply words_ok 458775 146801829381301999176776996837578111806615610551491251840093603718097491999044649752193412135818031412543488
+  · decide
+  · decide
+  · decide +kernel
+theorem ok44840 : complete 17 x44840 := fuse x44840 ok44835 ok44846 quick44840
+theorem ok44854 : complete 17 x44854 := fromValid x44854 (by decide +kernel)
+private theorem quick44858 : headOK 17 x44858 := by
+  unfold x44858
+  rw [headOK]
+  apply words_ok 262161 2948744769517527277306463028396991041379089674180109292518728859648
+  · decide
+  · decide
+  · decide +kernel
+theorem ok44858 : complete 17 x44858 := fuse x44858 (by exact True.intro) (by exact True.intro) quick44858
+theorem ok44859 : complete 17 x44859 := fuse x44859 ok44858 (by exact True.intro) (centerOK x44859 (by decide +kernel))
+theorem ok44861 : complete 17 x44861 := fromValid x44861 (by decide +kernel)
+theorem ok44860 : complete 17 x44860 := fuse x44860 ok44859 ok44861 (centerOK x44860 (by decide +kernel))
+private theorem quick44857 : headOK 17 x44857 := by
+  unfold x44857
+  rw [headOK]
+  apply words_ok 262161 2948744769468487419998754584929523936510357151556764976876034785280
+  · decide
+  · decide
+  · decide +kernel
+theorem ok44857 : complete 17 x44857 := fuse x44857 ok44854 ok44860 quick44857
+theorem ok44863 : complete 17 x44863 := fromValid x44863 (by decide +kernel)
+private theorem quick44864 : headOK 17 x44864 := by
+  unfold x44864
+  rw [headOK]
+  apply words_ok 655401 70551903238797368012892860650774588305083870787663868834317139817838942046170445084777101413504746158905194852905725817202649708327539016396833707572901290904377330742658990524596224
+  · decide
+  · decide
+  · decide +kernel
+theorem ok44864 : complete 17 x44864 := fuse x44864 ok44863 (by exact True.intro) quick44864
+private theorem quick44866 : headOK 17 x44866 := by
+  unfold x44866
+  rw [headOK]
+  apply words_ok 524317 1243109382101653543174190548413140307717202796091661340730846774505084278704953065893506516535605967470211504094570185511963476361216
+  · decide
+  · decide
+  · decide +kernel
+theorem ok44866 : complete 17 x44866 := fuse x44866 (by exact True.intro) (by exact True.intro) quick44866
+theorem ok44867 : complete 17 x44867 := fuse x44867 ok44866 (by exact True.intro) (centerOK x44867 (by decide +kernel))
+theorem ok44865 : complete 17 x44865 := fuse x44865 ok44864 ok44867 (centerOK x44865 (by decide +kernel))
+theorem ok44871 : complete 17 x44871 := fromValid x44871 (by decide +kernel)
+theorem ok44868 : complete 17 x44868 := fuse x44868 ok44865 ok44871 (centerOK x44868 (by decide +kernel))
+theorem ok44862 : complete 17 x44862 := fuse x44862 ok44857 ok44868 (centerOK x44862 (by decide +kernel))
+theorem ok44851 : complete 17 x44851 := fuse x44851 ok44840 ok44862 (centerOK x44851 (by decide +kernel))
+theorem ok44829 : complete 17 x44829 := fuse x44829 ok44807 ok44851 (centerOK x44829 (by decide +kernel))
+theorem ok44876 : complete 17 x44876 := fromValid x44876 (by decide +kernel)
+theorem ok44881 : complete 17 x44881 := fromValid x44881 (by decide +kernel)
+private theorem quick44883 : headOK 17 x44883 := by
+  unfold x44883
+  rw [headOK]
+  apply words_ok 852021 152637368772260377765597957965442354706818071079576294845851918357544117421201052876686471979606386173892945820357885361749818236079902373951790254894960267280047517516347790564428150233550873563303867406514122015726050695858860832391168
+  · decide
+  · decide
+  · decide +kernel
+theorem ok44883 : complete 17 x44883 := fuse x44883 (by exact True.intro) (by exact True.intro) quick44883
+theorem ok44882 : complete 17 x44882 := fuse x44882 ok44881 ok44883 (centerOK x44882 (by decide +kernel))
+theorem ok44879 : complete 17 x44879 := fuse x44879 ok44876 ok44882 (centerOK x44879 (by decide +kernel))
+theorem ok44887 : complete 17 x44887 := fromValid x44887 (by decide +kernel)
+private theorem quick44891 : headOK 17 x44891 := by
+  unfold x44891
+  rw [headOK]
+  apply words_ok 852011 34292199526389127555134572254225119861039980370534091796616575248218256535537793830421783878084680467045859368820857014805612085885728424345169219018862940145539258135655061105413443716724162484770963456
+  · decide
+  · decide
+  · decide +kernel
+theorem ok44891 : complete 17 x44891 := fuse x44891 (by exact True.intro) (by exact True.intro) quick44891
+private theorem quick44892 : headOK 17 x44892 := by
+  unfold x44892
+  rw [headOK]
+  apply words_ok 524317 110956049449046853461777776922099941405050170961531167871770922455899311546342998206804612148234584191621236018114461700
+  · decide
+  · decide
+  · decide +kernel
+theorem ok44892 : complete 17 x44892 := fuse x44892 ok44891 (by exact True.intro) quick44892
+theorem ok44894 : complete 17 x44894 := fromValid x44894 (by decide +kernel)
+theorem ok44893 : complete 17 x44893 := fuse x44893 ok44892 ok44894 (centerOK x44893 (by decide +kernel))
+theorem ok44890 : complete 17 x44890 := fuse x44890 ok44887 ok44893 (centerOK x44890 (by decide +kernel))
+private theorem quick44884 : headOK 17 x44884 := by
+  unfold x44884
+  rw [headOK]
+  apply words_ok 655397 236103220883356896753506036823040855997472174572477543573092203103290178508135886643091969609919177439527152560283363572462066952096566401963121154483371743280151724034
+  · decide
+  · decide
+  · decide +kernel
+theorem ok44884 : complete 17 x44884 := fuse x44884 ok44879 ok44890 quick44884
+theorem ok44898 : complete 17 x44898 := fromValid x44898 (by decide +kernel)
+theorem ok44903 : complete 17 x44903 := fromValid x44903 (by decide +kernel)
+theorem ok44905 : complete 17 x44905 := fromValid x44905 (by decide +kernel)
+private theorem quick44904 : headOK 17 x44904 := by
+  unfold x44904
+  rw [headOK]
+  apply words_ok 1048631 150150361635134933265014207776621079191718871252511846382878951076521120774565638842739343398730360213549400484627044917423529372011092413038948068811200572603628396780443600884988573619826669021657637567483530767073840399721194591466635162741245348920950792
+  · decide
+  · decide
+  · decide +kernel
+theorem ok44904 : complete 17 x44904 := fuse x44904 ok44903 ok44905 quick44904
+theorem ok44901 : complete 17 x44901 := fuse x44901 ok44898 ok44904 (centerOK x44901 (by decide +kernel))
+theorem ok44908 : complete 17 x44908 := fromValid x44908 (by decide +kernel)
+theorem ok44911 : complete 17 x44911 := fromValid x44911 (by decide +kernel)
+private theorem quick44909 : headOK 17 x44909 := by
+  unfold x44909
+  rw [headOK]
+  apply words_ok 458775 183515725195080565796234591649224845404269431536955152395387487236896108021616525578941548674725695914508288
+  · decide
+  · decide
+  · decide +kernel
+theorem ok44909 : complete 17 x44909 := fuse x44909 ok44908 ok44911 quick44909
+theorem ok44915 : complete 17 x44915 := fromValid x44915 (by decide +kernel)
+theorem ok44912 : complete 17 x44912 := fuse x44912 ok44909 ok44915 (centerOK x44912 (by decide +kernel))
+theorem ok44906 : complete 17 x44906 := fuse x44906 ok44901 ok44912 (centerOK x44906 (by decide +kernel))
+theorem ok44895 : complete 17 x44895 := fuse x44895 ok44884 ok44906 (centerOK x44895 (by decide +kernel))
+theorem ok44918 : complete 17 x44918 := fromValid x44918 (by decide +kernel)
+private theorem quick44919 : headOK 17 x44919 := by
+  unfold x44919
+  rw [headOK]
+  apply words_ok 262161 7067390786608537363705670764422321374179080565973463696256674428132261888
+  · decide
+  · decide
+  · decide +kernel
+theorem ok44919 : complete 17 x44919 := fuse x44919 ok44918 (by exact True.intro) quick44919
+theorem ok44922 : complete 17 x44922 := fromValid x44922 (by decide +kernel)
+theorem ok44920 : complete 17 x44920 := fuse x44920 ok44919 ok44922 (centerOK x44920 (by decide +kernel))
+theorem ok44924 : complete 17 x44924 := fromValid x44924 (by decide +kernel)
+private theorem quick44925 : headOK 17 x44925 := by
+  unfold x44925
+  rw [headOK]
+  apply words_ok 720937 1726198476654493070741168700848327013015399006665520933931818759692179989140876424522309398520183035462817215182957828156400809592152194876020703368759225367051506917489736426708795394
+  · decide
+  · decide
+  · decide +kernel
+theorem ok44925 : complete 17 x44925 := fuse x44925 ok44924 (by exact True.intro) quick44925
+private theorem quick44927 : headOK 17 x44927 := by
+  unfold x44927
+  rw [headOK]
+  apply words_ok 720937 1460629480246109521426965453986785441317627074287645209634641102835792291760267201528542805889272455477102603327513212800601449097180625068489508865137824395264641793002846206319132672
+  · decide
+  · decide
+  · decide +kernel
+theorem ok44927 : complete 17 x44927 := fuse x44927 (by exact True.intro) (by exact True.intro) quick44927
+private theorem quick44926 : headOK 17 x44926 := by
+  unfold x44926
+  rw [headOK]
+  apply words_ok 852017 1551655928782448323089992961781270081001269614808769740048982900535940043164417690822937781077381929887493045006173202706675660946389640782537618144099787406510657227053834785698183691031007371409872227449475285647361
+  · decide
+  · decide
+  · decide +kernel
+theorem ok44926 : complete 17 x44926 := fuse x44926 ok44925 ok44927 quick44926
+theorem ok44923 : complete 17 x44923 := fuse x44923 ok44920 ok44926 (centerOK x44923 (by decide +kernel))
+theorem ok44930 : complete 17 x44930 := fromValid x44930 (by decide +kernel)
+private theorem quick44932 : headOK 17 x44932 := by
+  unfold x44932
+  rw [headOK]
+  apply words_ok 917551 101678307810524403386081097819580529827895939955033835354492137687157977707177543209944502172617871985607304389649030223745192448809301147072478345615795224038121054673030990701653368686325934256805936822970941707797921792
+  · decide
+  · decide
+  · decide +kernel
+theorem ok44932 : complete 17 x44932 := fuse x44932 (by exact True.intro) (by exact True.intro) quick44932
+private theorem quick44933 : headOK 17 x44933 := by
+  unfold x44933
+  rw [headOK]
+  apply words_ok 655397 2123314665207523097566953024908558740385740264047534237093787521802034320449502752310120644043810572644698140472257835353901378730092745534948354354547861382578682855425
+  · decide
+  · decide
+  · decide +kernel
+theorem ok44933 : complete 17 x44933 := fuse x44933 ok44932 (by exact True.intro) quick44933
+theorem ok44931 : complete 17 x44931 := fuse x44931 ok44930 ok44933 (centerOK x44931 (by decide +kernel))
+theorem ok44935 : complete 17 x44935 := fromValid x44935 (by decide +kernel)
+private theorem quick44936 : headOK 17 x44936 := by
+  unfold x44936
+  rw [headOK]
+  apply words_ok 458777 1385226963947360888595939797313183520210181621922557756391982333588175361169690735998450018110478252699916278366208
+  · decide
+  · decide
+  · decide +kernel
+theorem ok44936 : complete 17 x44936 := fuse x44936 ok44935 (by exact True.intro) quick44936
+theorem ok44938 : complete 17 x44938 := fromValid x44938 (by decide +kernel)
+theorem ok44937 : complete 17 x44937 := fuse x44937 ok44936 ok44938 (centerOK x44937 (by decide +kernel))
+private theorem quick44934 : headOK 17 x44934 := by
+  unfold x44934
+  rw [headOK]
+  apply words_ok 1507419 67581352333257553710879234752651400166880762909135674769617022201335841199431908145638696272460219982423914260782100052103620404390318218347248343529260428834941295364442659690204385746528069569000287679142805822576446616278847624691848017898099347884664602230129011535236036657766364833277520542294625999757347553450060354103543384783993988194169507943055291145082152949617535995981139512104775731114082304
+  · decide
+  · decide
+  · decide +kernel
+theorem ok44934 : complete 17 x44934 := fuse x44934 ok44931 ok44937 quick44934
+theorem ok44928 : complete 17 x44928 := fuse x44928 ok44923 ok44934 (centerOK x44928 (by decide +kernel))
+theorem ok44941 : complete 17 x44941 := fromValid x44941 (by decide +kernel)
+private theorem quick44943 : headOK 17 x44943 := by
+  unfold x44943
+  rw [headOK]
+  apply words_ok 327699 2428336115282161338649353105523034815170413365105620647940690805987874970140579856385
+  · decide
+  · decide
+  · decide +kernel
+theorem ok44943 : complete 17 x44943 := fuse x44943 (by exact True.intro) (by exact True.intro) quick44943
+theorem ok44944 : complete 17 x44944 := fuse x44944 ok44943 (by exact True.intro) (centerOK x44944 (by decide +kernel))
+private theorem quick44942 : headOK 17 x44942 := by
+  unfold x44942
+  rw [headOK]
+  apply words_ok 852011 733393261186050802135647138118415045390235149660462595566256884795887267072409610506957533280688698481874578192580322986737520707921105262496797327228928
+  · decide
+  · decide
+  · decide +kernel
+theorem ok44942 : complete 17 x44942 := fuse x44942 ok44941 ok44944 quick44942
+theorem ok44948 : complete 17 x44948 := fromValid x44948 (by decide +kernel)
+private theorem quick44945 : headOK 17 x44945 := by
+  unfold x44945
+  rw [headOK]
+  apply words_ok 655397 346022734789256695776747419551168179857748391908262813789531247300195418098394651629604806666977628166957329007444104340993754667482981246372386774598804456748417027
+  · decide
+  · decide
+  · decide +kernel
+theorem ok44945 : complete 17 x44945 := fuse x44945 ok44942 ok44948 quick44945
+theorem ok44951 : complete 17 x44951 := fromValid x44951 (by decide +kernel)
+private theorem quick44952 : headOK 17 x44952 := by
+  unfold x44952
+  rw [headOK]
+  apply words_ok 524319 547279993545089660013034844402205634703989693134068473966221891918425921385022274415535438782595072
+  · decide
+  · decide
+  · decide +kernel
+theorem ok44952 : complete 17 x44952 := fuse x44952 ok44951 (by exact True.intro) quick44952
+theorem ok44954 : complete 17 x44954 := fromValid x44954 (by decide +kernel)
+private theorem quick44955 : headOK 17 x44955 := by
+  unfold x44955
+  rw [headOK]
+  apply words_ok 262161 421660542813559048302210862561550411153243792431441482270514348033
+  · decide
+  · decide
+  · decide +kernel
+theorem ok44955 : complete 17 x44955 := fuse x44955 ok44954 (by exact True.intro) quick44955
+theorem ok44953 : complete 17 x44953 := fuse x44953 ok44952 ok44955 (centerOK x44953 (by decide +kernel))
+theorem ok44959 : complete 17 x44959 := fromValid x44959 (by decide +kernel)
+theorem ok44956 : complete 17 x44956 := fuse x44956 ok44953 ok44959 (centerOK x44956 (by decide +kernel))
+theorem ok44950 : complete 17 x44950 := fuse x44950 ok44945 ok44956 (centerOK x44950 (by decide +kernel))
+theorem ok44939 : complete 17 x44939 := fuse x44939 ok44928 ok44950 (centerOK x44939 (by decide +kernel))
+theorem ok44917 : complete 17 x44917 := fuse x44917 ok44895 ok44939 (centerOK x44917 (by decide +kernel))
+theorem ok44873 : complete 17 x44873 := fuse x44873 ok44829 ok44917 (centerOK x44873 (by decide +kernel))
+theorem ok44964 : complete 17 x44964 := fromValid x44964 (by decide +kernel)
+private theorem quick44968 : headOK 17 x44968 := by
+  unfold x44968
+  rw [headOK]
+  apply words_ok 458777 1022496574888692720113631832496321925496092515828695323812291930234170114524955735968710656
+  · decide
+  · decide
+  · decide +kernel
+theorem ok44968 : complete 17 x44968 := fuse x44968 (by exact True.intro) (by exact True.intro) quick44968
+theorem ok44969 : complete 17 x44969 := fuse x44969 ok44968 (by exact True.intro) (centerOK x44969 (by decide +kernel))
+theorem ok44971 : complete 17 x44971 := fromValid x44971 (by decide +kernel)
+theorem ok44970 : complete 17 x44970 := fuse x44970 ok44969 ok44971 (centerOK x44970 (by decide +kernel))
+private theorem quick44967 : headOK 17 x44967 := by
+  unfold x44967
+  rw [headOK]
+  apply words_ok 720937 272873246024687118705154794190083072670805011795981999110228191513599280363893163976244622560386983043446474809356843969970617599001127085963132141414526972180239029501276006017721696264
+  · decide
+  · decide
+  · decide +kernel
+theorem ok44967 : complete 17 x44967 := fuse x44967 ok44964 ok44970 quick44967
+theorem ok44974 : complete 17 x44974 := fromValid x44974 (by decide +kernel)
+theorem ok44977 : complete 17 x44977 := fromValid x44977 (by decide +kernel)
+private theorem quick44975 : headOK 17 x44975 := by
+  unfold x44975
+  rw [headOK]
+  apply words_ok 1048637 36657797024615597677162744736623679731594164304405111274696790804455322626635939183554232563472703455984806075897562172132434126603154311421108662900146701535319015588013186338484762714746314367195188479218560260099209906099818948076722965861013909602304
+  · decide
+  · decide
+  · decide +kernel
+theorem ok44975 : complete 17 x44975 := fuse x44975 ok44974 ok44977 quick44975
+theorem ok44981 : complete 17 x44981 := fromValid x44981 (by decide +kernel)
+theorem ok44978 : complete 17 x44978 := fuse x44978 ok44975 ok44981 (centerOK x44978 (by decide +kernel))
+theorem ok44972 : complete 17 x44972 := fuse x44972 ok44967 ok44978 (centerOK x44972 (by decide +kernel))
+theorem ok44984 : complete 17 x44984 := fromValid x44984 (by decide +kernel)
+private theorem quick44985 : headOK 17 x44985 := by
+  unfold x44985
+  rw [headOK]
+  apply words_ok 458777 3979314510915561412148532755886155774230374958667446851733234925487737123131844194205696
+  · decide
+  · decide
+  · decide +kernel
+theorem ok44985 : complete 17 x44985 := fuse x44985 ok44984 (by exact True.intro) quick44985
+theorem ok44987 : complete 17 x44987 := fromValid x44987 (by decide +kernel)
+private theorem quick44988 : headOK 17 x44988 := by
+  unfold x44988
+  rw [headOK]
+  apply words_ok 852011 17520913975665699925152866446211222195553848294389738385200226854714708353989977011322673124979521930386948515958550570759981022264992505628638844122782297179343482390433356417363890099571778387969
+  · decide
+  · decide
+  · decide +kernel
+theorem ok44988 : complete 17 x44988 := fuse x44988 ok44987 (by exact True.intro) quick44988
+private theorem quick44986 : headOK 17 x44986 := by
+  unfold x44986
+  rw [headOK]
+  apply words_ok 327699 82874882636842438395737118502479138783464353238378663428063370932125696
+  · decide
+  · decide
+  · decide +kernel
+theorem ok44986 : complete 17 x44986 := fuse x44986 ok44985 ok44988 quick44986
+theorem ok44992 : complete 17 x44992 := fromValid x44992 (by decide +kernel)
+theorem ok44989 : complete 17 x44989 := fuse x44989 ok44986 ok44992 (centerOK x44989 (by decide +kernel))
+theorem ok45000 : complete 17 x45000 := fromValid x45000 (by decide +kernel)
+theorem ok44994 : complete 17 x44994 := fuse x44994 ok44989 ok45000 (centerOK x44994 (by decide +kernel))
+theorem ok44983 : complete 17 x44983 := fuse x44983 ok44972 ok44994 (centerOK x44983 (by decide +kernel))
+theorem ok45011 : complete 17 x45011 := fromValid x45011 (by decide +kernel)
+theorem ok45018 : complete 17 x45018 := fromValid x45018 (by decide +kernel)
+theorem ok45020 : complete 17 x45020 := fromValid x45020 (by decide +kernel)
+private theorem quick45021 : headOK 17 x45021 := by
+  unfold x45021
+  rw [headOK]
+  apply words_ok 327699 485667223452206118112939609538053896655095974639786742217722280719716047701147648002
+  · decide
+  · decide
+  · decide +kernel
+theorem ok45021 : complete 17 x45021 := fuse x45021 ok45020 (by exact True.intro) quick45021
+theorem ok45019 : complete 17 x45019 := fuse x45019 ok45018 ok45021 (centerOK x45019 (by decide +kernel))
+private theorem quick45023 : headOK 17 x45023 := by
+  unfold x45023
+  rw [headOK]
+  apply words_ok 1114177 943907217295467777570773828620121098246497706269666641748811859921432461252534366934864423406574866574170190361823915706631312362476903328966940743954814725026715324429469023799686015041874821173294840081674377865983083947898258824303858697832055040451489743577627600231429467865088
+  · decide
+  · decide
+  · decide +kernel
+theorem ok45023 : complete 17 x45023 := fuse x45023 (by exact True.intro) (by exact True.intro) quick45023
+theorem ok45024 : complete 17 x45024 := fuse x45024 ok45023 (by exact True.intro) (centerOK x45024 (by decide +kernel))
+theorem ok45026 : complete 17 x45026 := fromValid x45026 (by decide +kernel)
+private theorem quick45025 : headOK 17 x45025 := by
+  unfold x45025
+  rw [headOK]
+  apply words_ok 1507417 13231713736735346878482454071931271871493679257611765556641467482689616370570767471844504340593984924728169020171552805992676168927416126920746958825978822623181057289326341693972225108328845781464223465988209426789842897539493559570363938452328279951467723088594699320496205462617196632340412928277161289985287198335580406520240321989817387295256631646865289427316842112224138441694731141147394048
+  · decide
+  · decide
+  · decide +kernel
+theorem ok45025 : complete 17 x45025 := fuse x45025 ok45024 ok45026 quick45025
+theorem ok45022 : complete 17 x45022 := fuse x45022 ok45019 ok45025 (centerOK x45022 (by decide +kernel))
+theorem ok45016 : complete 17 x45016 := fuse x45016 ok45011 ok45022 (centerOK x45016 (by decide +kernel))
+theorem ok45030 : complete 17 x45030 := fromValid x45030 (by decide +kernel)
+private theorem quick45034 : headOK 17 x45034 := by
+  unfold x45034
+  rw [headOK]
+  apply words_ok 524317 123998428716106520050751091869785156397632688278357449064915505113630382021297339363845636314108865407201820646081013284864
+  · decide
+  · decide
+  · decide +kernel
+theorem ok45034 : complete 17 x45034 := fuse x45034 (by exact True.intro) (by exact True.intro) quick45034
+private theorem quick45035 : headOK 17 x45035 := by
+  unfold x45035
+  rw [headOK]
+  apply words_ok 262161 1234630635169639541846544115117307644514849626262362684615819264
+  · decide
+  · decide
+  · decide +kernel
+theorem ok45035 : complete 17 x45035 := fuse x45035 ok45034 (by exact True.intro) quick45035
+theorem ok45037 : complete 17 x45037 := fromValid x45037 (by decide +kernel)
+theorem ok45036 : complete 17 x45036 := fuse x45036 ok45035 ok45037 (centerOK x45036 (by decide +kernel))
+private theorem quick45033 : headOK 17 x45033 := by
+  unfold x45033
+  rw [headOK]
+  apply words_ok 655395 731073625737176180143229491600277807811005551256183292137912249454590455521946622343583266282782880251831670805424688884475978762652758033431964277232395853299712
+  · decide
+  · decide
+  · decide +kernel
+theorem ok45033 : complete 17 x45033 := fuse x45033 ok45030 ok45036 quick45033
+private theorem quick45039 : headOK 17 x45039 := by
+  unfold x45039
+  rw [headOK]
+  apply words_ok 327699 485667223452206118112939609538053896655095974639786742217722280719716047701147648002
+  · decide
+  · decide
+  · decide +kernel
+theorem ok45039 : complete 17 x45039 := fuse x45039 (by exact True.intro) (by exact True.intro) quick45039
+theorem ok45040 : complete 17 x45040 := fuse x45040 ok45039 (by exact True.intro) (centerOK x45040 (by decide +kernel))
+theorem ok45043 : complete 17 x45043 := fromValid x45043 (by decide +kernel)
+private theorem quick45041 : headOK 17 x45041 := by
+  unfold x45041
+  rw [headOK]
+  apply words_ok 1310799 8020921793680834607999034324648518379303407244831754693936217733427357691095494784314172129820024866849930451625182898248271361248434383537356206445632077176413392187175868923504931204185750943691821806170353775582689391950301173745460443431373139835231695401526322066184188828283721987765330247337220909664436525230338616683628073446552817309394796551
+  · decide
+  · decide
+  · decide +kernel
+theorem ok45041 : complete 17 x45041 := fuse x45041 ok45040 ok45043 quick45041
+theorem ok45047 : complete 17 x45047 := fromValid x45047 (by decide +kernel)
+theorem ok45044 : complete 17 x45044 := fuse x45044 ok45041 ok45047 (centerOK x45044 (by decide +kernel))
+private theorem quick45038 : headOK 17 x45038 := by
+  unfold x45038
+  rw [headOK]
+  apply words_ok 458781 1324048624989588452884613894106364905774136080538677469683097793502440277325699849875820732534433180633146144782814759878658
+  · decide
+  · decide
+  · decide +kernel
+theorem ok45038 : complete 17 x45038 := fuse x45038 ok45033 ok45044 quick45038
+theorem ok45027 : complete 17 x45027 := fuse x45027 ok45016 ok45038 (centerOK x45027 (by decide +kernel))
+theorem ok45005 : complete 17 x45005 := fuse x45005 ok44983 ok45027 (centerOK x45005 (by decide +kernel))
+theorem ok45050 : complete 17 x45050 := fromValid x45050 (by decide +kernel)
+private theorem quick45051 : headOK 17 x45051 := by
+  unfold x45051
+  rw [headOK]
+  apply words_ok 720939 61893050127851313209031524269715768825788211315299645634756153175209721968508314037442463766196914131160612181805278316914312533306631704378682717064710636857434988102090754
+  · decide
+  · decide
+  · decide +kernel
+theorem ok45051 : complete 17 x45051 := fuse x45051 ok45050 (by exact True.intro) quick45051
+private theorem quick45053 : headOK 17 x45053 := by
+  unfold x45053
+  rw [headOK]
+  apply words_ok 655391 19187827464517609669679104068280884556730440651039129081474717486782653135067377998435169994723989425570559279757922873915066716192853382904019943424
+  · decide
+  · decide
+  · decide +kernel
+theorem ok45053 : complete 17 x45053 := fuse x45053 (by exact True.intro) (by exact True.intro) quick45053
+theorem ok45054 : complete 17 x45054 := fuse x45054 ok45053 (by exact True.intro) (centerOK x45054 (by decide +kernel))
+private theorem quick45052 : headOK 17 x45052 := by
+  unfold x45052
+  rw [headOK]
+  apply words_ok 655391 15989596074718875628628657706357785676491001853879549653319894736304853861210632225237147945074507111261494972101976392255277976926438390522210942976
+  · decide
+  · decide
+  · decide +kernel
+theorem ok45052 : complete 17 x45052 := fuse x45052 ok45051 ok45054 quick45052
+theorem ok45058 : complete 17 x45058 := fromValid x45058 (by decide +kernel)
+theorem ok45055 : complete 17 x45055 := fuse x45055 ok45052 ok45058 (centerOK x45055 (by decide +kernel))
+theorem ok45063 : complete 17 x45063 := fromValid x45063 (by decide +kernel)
+private theorem quick45067 : headOK 17 x45067 := by
+  unfold x45067
+  rw [headOK]
+  apply words_ok 524317 887774558454546440884958036987151390586709053880174104115396556011357743405928305446102638775997328383213051192981469537707812192256
+  · decide
+  · decide
+  · decide +kernel
+theorem ok45067 : complete 17 x45067 := fuse x45067 (by exact True.intro) (by exact True.intro) quick45067
+private theorem quick45068 : headOK 17 x45068 := by
+  unfold x45068
+  rw [headOK]
+  apply words_ok 458777 2186095706627163203104297257420960082009533822905134977525068306379854097000117043201
+  · decide
+  · decide
+  · decide +kernel
+theorem ok45068 : complete 17 x45068 := fuse x45068 ok45067 (by exact True.intro) quick45068
+theorem ok45070 : complete 17 x45070 := fromValid x45070 (by decide +kernel)
+theorem ok45069 : complete 17 x45069 := fuse x45069 ok45068 ok45070 (centerOK x45069 (by decide +kernel))
+theorem ok45066 : complete 17 x45066 := fuse x45066 ok45063 ok45069 (centerOK x45066 (by decide +kernel))
+theorem ok45060 : complete 17 x45060 := fuse x45060 ok45055 ok45066 (centerOK x45060 (by decide +kernel))
+theorem ok45077 : complete 17 x45077 := fromValid x45077 (by decide +kernel)
+theorem ok45088 : complete 17 x45088 := fromValid x45088 (by decide +kernel)
+theorem ok45082 : complete 17 x45082 := fuse x45082 ok45077 ok45088 (centerOK x45082 (by decide +kernel))
+theorem ok45071 : complete 17 x45071 := fuse x45071 ok45060 ok45082 (centerOK x45071 (by decide +kernel))
+theorem ok45095 : complete 17 x45095 := fromValid x45095 (by decide +kernel)
+private theorem quick45097 : headOK 17 x45097 := by
+  unfold x45097
+  rw [headOK]
+  apply words_ok 1507417 20515232422719432363959693873598915713870122455290932743860162155536985384237453155650767446235978433173401413389004368085334001756697261366467983290516285951161326076548168480035693527428424665989922714345567666726041566618712868186722640595579477765178440389692841377931679303011033201072245837249666864672533488580278900745742530886292055184458637088982805243079914334381094695959210367526713425920
+  · decide
+  · decide
+  · decide +kernel
+theorem ok45097 : complete 17 x45097 := fuse x45097 (by exact True.intro) (by exact True.intro) quick45097
+theorem ok45098 : complete 17 x45098 := fuse x45098 ok45097 (by exact True.intro) (centerOK x45098 (by decide +kernel))
+theorem ok45096 : complete 17 x45096 := fuse x45096 ok45095 ok45098 (centerOK x45096 (by decide +kernel))
+theorem ok45102 : complete 17 x45102 := fromValid x45102 (by decide +kernel)
+theorem ok45099 : complete 17 x45099 := fuse x45099 ok45096 ok45102 (centerOK x45099 (by decide +kernel))
+theorem ok45107 : complete 17 x45107 := fromValid x45107 (by decide +kernel)
+theorem ok45112 : complete 17 x45112 := fromValid x45112 (by decide +kernel)
+private theorem quick45114 : headOK 17 x45114 := by
+  unfold x45114
+  rw [headOK]
+  apply words_ok 852017 589135221051799979808167846816473605751091313720488252875808947089073724926618708017722806559844801973408532167918418384390059078347423104002073236734223641329751653627308182384363608097670788647078253764708139009
+  · decide
+  · decide
+  · decide +kernel
+theorem ok45114 : complete 17 x45114 := fuse x45114 (by exact True.intro) (by exact True.intro) quick45114
+theorem ok45113 : complete 17 x45113 := fuse x45113 ok45112 ok45114 (centerOK x45113 (by decide +kernel))
+theorem ok45110 : complete 17 x45110 := fuse x45110 ok45107 ok45113 (centerOK x45110 (by decide +kernel))
+theorem ok45104 : complete 17 x45104 := fuse x45104 ok45099 ok45110 (centerOK x45104 (by decide +kernel))
+theorem ok45121 : complete 17 x45121 := fromValid x45121 (by decide +kernel)
+theorem ok45132 : complete 17 x45132 := fromValid x45132 (by decide +kernel)
+theorem ok45126 : complete 17 x45126 := fuse x45126 ok45121 ok45132 (centerOK x45126 (by decide +kernel))
+theorem ok45115 : complete 17 x45115 := fuse x45115 ok45104 ok45126 (centerOK x45115 (by decide +kernel))
+theorem ok45093 : complete 17 x45093 := fuse x45093 ok45071 ok45115 (centerOK x45093 (by decide +kernel))
+theorem ok45049 : complete 17 x45049 := fuse x45049 ok45005 ok45093 (centerOK x45049 (by decide +kernel))
+theorem ok44961 : complete 17 x44961 := fuse x44961 ok44873 ok45049 (centerOK x44961 (by decide +kernel))
+#print axioms ok44961
+end
+end RectangleAudit.Double.Rapid.DB17

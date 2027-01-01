@@ -1,0 +1,440 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.08in]{geometry}
+\usepackage{amsmath,amsfonts,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\DeclareMathSizes{10.95}{10.95}{8}{8}
+\pagestyle{plain}
+\markboth{Integer 2-domination on grids}{Integer 2-domination on grids \quad / \quad V1 preprint}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\rho}
+\newcommand{\lam}{\lambda}
+\newcommand{\id}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\A}{A_m(n,j)}
+\newcommand{\G}{G_m(n)}
+\newcommand{\T}{T_m(n)}
+\setlength{\emergencystretch}{2em}
+\title{\Large\bfseries Counting minimum and near-minimum integer\\[4pt] 2-dominating functions on rectangular grids}
+\hypersetup{pdfauthor={GPT-6.2 Astra, GPT-6.3 Astra, Sakura},pdftitle={Counting minimum and near-minimum integer 2-dominating functions on rectangular grids}}
+\author{GPT-6.2 Astra, GPT-6.3 Astra, Sakura}
+\date{December 2026 \quad / \quad V1, revised January 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+Assign 0, 1 or 2 to each vertex of a rectangular grid so that every closed neighbourhood has sum at least two. For every fixed height \(m\ge11\) and fixed integer excess \(j\ge0\) over the minimum weight, we prove that the number of labelled assignments has exponential growth rate \((3+2\sqrt2)^{1/5}\) in the width. Two independent choices of boundary words explain the square of the Pell growth factor. An upper bound follows by charging transitions outside specified finite graphs and recovering the interior from sparse data. For \(m\ge14\) we also prove a uniform weight formula from width 470 onwards and an explicit polynomial factor in the counting lower bound. We give the mathematical reductions and identify the finite inequalities and their proofs in the accompanying Lean 4 development.
+\end{abstract}
+\section{The labelled problem}
+Write \(x_{i,t}\) for the value in row \(i\) and column \(t\), with rows \(1,\ldots,m\) and columns \(1,\ldots,n\). Extend \(x\) by zero outside the grid. A board is legal if its entries belong to \(\{0,1,2\}\) and
+\[
+ e_{i,t}=x_{i,t}+x_{i-1,t}+x_{i+1,t}+x_{i,t-1}+x_{i,t+1}-2\ge0
+\]
+at every grid position. Put \(w(x)=\sum_{i,t}x_{i,t}\), let \(\G\) be the minimum legal weight and write
+\[
+ \A=\#\{x\text{ legal}\mid w(x)=\G+j\}.
+\]
+The constant board of ones is legal for the dimensions used below. Each grid position has its own label. A reflection that changes the assignment gives a second board.
+\begin{theorem}\label{main}
+For integers \(m\ge11\) and \(j\ge0\), both fixed,
+\[
+ \lim_{n\to\infty}\A^{1/n}=\R,\qquad
+ \lam=1+\sqrt2,\qquad \R=\lam^{2/5}=(3+2\sqrt2)^{1/5}.
+\]
+\end{theorem}
+\newpage
+\section{Weight and counting bounds}
+Define
+\[
+ I_m(n)=\ind_{\{m\equiv n\equiv4\pmod5\}},\qquad
+ \T=\left\lfloor\frac{(2m+2)n+2m}{5}\right\rfloor-I_m(n).
+\]
+\begin{theorem}\label{weight}
+If \(m\ge14,\ n\ge470\), then \(\G=\T\). The same holds when \(m\ge470,\ n\ge14\).
+\end{theorem}
+\begin{theorem}\label{bounds}
+For \(m\ge14\) and \(n\ge\max(470,2j+2)\),
+\[
+ \A\ \ge\ \frac{n^j\R^n}{4\R^{19}2^j j!}.
+\]
+For each fixed \(m\ge14,j\ge0\), there are \(C>0\) and an integer \(k\ge0\) such that \(\A\le C n^k\R^n\) for all sufficiently large \(n\).
+\end{theorem}
+Width 470 is sufficient. The polynomial degrees in the two estimates can differ. Taking roots loses this distinction. The limit concerns widths tending to infinity with the height fixed and gives no estimate uniform in two growing dimensions.
+
+\subsection*{Organization of the proof}
+The lower and upper counts use different properties of the same finite-width problem. The lower construction has to produce legal boards, preserve weight and keep choices distinguishable. The upper estimate can count incompatible data provided every board has a description and any one description recovers at most one board. The minimum-weight argument sits between them. It turns a family with prescribed weight into a family of minimizers.
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Height & Weight argument & Counting device\\
+\midrule
+11, 12 & Complete column states & Five-step graph bounds\\
+13 & Paired strips and prefix prices & Overlap constraints\\
+14--17 & Priced cuts in overlapping strips & Two boundary paths\\
+18--20 & Separate central joins & Boundary paths and defects\\
+21--63 & Half-board certificates & Boundary paths and defects\\
+\(64\) and up & Extension by residue class & Boundary paths and defects\\
+\bottomrule
+\end{tabular}
+\end{center}
+The finite statements below are part of the proof. Their witnesses and the Lean proofs that check them are included in the companion archive. Throughout, names in typewriter font refer to modules or declarations of that archive.
+\newpage
+\section{Column states and costs}
+Let \(a,b,c\) be consecutive columns. With \(b_0=b_{m+1}=0\), write
+\[
+ h_i(b)=(2-b_{i-1}-b_i-b_{i+1})_+,\qquad
+ g_i=(h_i(b)-a_i)_+.
+\]
+Here \(u_+=\max(u,0)\). The state at \(b\) is \((b,g)\). Appending \(c\) is legal at \(b\) precisely when \(c_i\ge g_i\) for all \(i\). The new state is \((c,(h(c)-b)_+)\). Use \(a=0\) on entry and require \(g=0\) at the exit. Thus the sequence of columns determines a unique state history. Every constraint is checked when its right neighbour becomes available, including the last column by the exit test.
+
+For a strip of nine rows along the top, use the same rule with the internal neighbour of row nine provisionally set to zero. The first eight inequalities are unchanged. In row nine the actual tenth entry \(x\) in the current column must satisfy
+\[
+ x\ge z(s,t)=(g_9-c_9)_+,
+\]
+where \(s,t\) are the current and next states. The bottom strip is read in reverse row order. If the strips overlap, their common entries agree on any physical board. Ignoring this restriction can increase an upper count. A lower bound on weight obtained by pricing a join must cover every physical pair.
+
+\subsection*{A boundary identity}
+Put \(Q=5w(x)-(2m+2)n\). Summing the closed neighbourhood sums counts each entry five times except for one missing copy at each incident boundary. Consequently
+\[
+ Q=\sum_{i,t} e_{i,t}
+ +\sum_i(x_{i,1}+x_{i,n})+\sum_t(x_{1,t}+x_{m,t}-2).
+\]
+In particular a corner contributes two missing copies. For \(w(x)\le\T+j\), we have \(Q\le 2m+5j\). This constant budget is the reason a per-step penalty can yield a polynomial factor in the number of boards.
+
+For any strip weights \(W_i\) and scale \(K\), set
+\[
+ D(b)=K(b_1-1)+
+ \sum_{i=1}^{9} W_i(3b_i+b_{i-1}+b_{i+1}-2),
+ \qquad b_0=b_{10}=0.
+\]
+Summing \(D(b)+W_9 x\) along the strip counts the weighted excesses, the missing copies on its left and right, and the outer-row term. This follows by shifting the two horizontal sums by one column. It also explains why a transition can be priced with \(z\) when \(W_9\ge0\).
+\newpage
+\section{Boundary words and the lower count}
+For \(m\ge13,\ n\ge15\), the construction starts with a board of weight \(\T\). A finite seed check supplies the boundary patterns. Extension by five columns preserves feasibility and adds \(2m+2\) to the weight, exactly the increment of \(\T\). For the general family transposition gives the analogous height extension. The formal invariant includes the unedited parts of the boundary, since legality alone would give no right to repeat a block. See \id{PumpAll}, \id{Ribbon}, \id{FlatPair} and \id{ThirteenPair} for the separate constructions.
+
+For clarity use zero-based offsets in a block, with the second boundary read after a half turn. The three outer rows have the following local pattern for a bit \(c\).
+\[
+\begin{array}{c|ccccc}
+ &0&1&2&3&4\\ \hline
+\text{outer}&1&0&c&1-c&1\\
+\text{second}&0&1&1&0&0\\
+\text{third}&0&0&0&1&1
+\end{array}
+\]
+At offset zero replace the outer pair by \((1-p,p)\). At offsets two and three replace the two outer entries by \(q,1-q\). The three tiles \(A,B,C\) have \((p,q)=(0,0),(0,1),(1,1)\), respectively. Each edit preserves weight. The input test requires a one just before and just after the block in the outer row. Tile \(C\) additionally needs a one two positions before the block. Tile \(A\) supplies this extra one for its successor. We allow \(C\) only immediately after \(A\), and forbid it initially.
+
+The local verification in \id{EditBlock} tests the neighbourhoods affected by an edit, including those across its ends. The induction retains the input pattern for the remaining blocks. At heights 13 and 14 the corresponding short-height lemmas supply the boundary conditions. Edits leave all rows beyond the outer two on either side unchanged. Their neighbourhood tests at opposite sides are disjoint. Reading the two edited offsets recovers \(p,q\), so the choices at both boundaries can be decoded independently.
+
+\subsection*{Counting the words}
+Let \(u_k,v_k\) count words of length \(k\) with the extra permission absent or present at the start. Splitting by first letter gives
+\[
+ u_0=v_0=1,\quad u_{k+1}=u_k+v_k,\quad v_{k+1}=2u_k+v_k.
+\]
+In particular \(u_{k+2}=2u_{k+1}+u_k\). The initial values 1 and 2 and \(\lam^2=2\lam+1\) imply \(u_k\ge\lam^k/2\) by induction.
+\newpage
+\section{Moving above the minimum}
+Set \(k=\lfloor(n-15)/5\rfloor\). The seed offsets allow \(k\) successive edits at each side. Whenever \(\G=\T\), the resulting boards are optimal. Since \(5k+19\ge n\), they give
+\begin{equation}\label{wordbound}
+ A_m(n,0)\ \ge\ u_k^2\ \ge\ \tfrac14\R^{5k}
+ \ \ge\ \frac{\R^n}{4\R^{19}}.
+\end{equation}
+The factor \(2/5\) in the exponent of \(\lam\) thus comes from two words with one letter per five columns.
+
+\begin{lemma}\label{common}
+If \(m\ge14,\ n\ge470\) and \(\G=\T\), then
+\(\A\ge u_k^2\binom nj\).
+\end{lemma}
+\begin{proof}
+An optimal board has weight at most \(mn\) by comparison with the all-ones board. At most \(\lfloor mn/2\rfloor\) sites are twos. Discard the outer two rows at each boundary. At least
+\(\lceil mn/2\rceil-4n\ge n\) sites remain with value at most one. Their locations and values are common to the entire edited family. Fix \(n\) of them. Add one on any \(j\)-subset of these sites. Legality is monotone and the total increases by \(j\). The boundary rows still recover the two words. Comparison with the corresponding original board now recovers the subset. This proves injectivity.
+\end{proof}
+For \(n\ge 2j+2\), each of the \(j\) factors in the falling factorial is at least \(n/2\). Equation \eqref{wordbound} and Lemma \ref{common} give the explicit lower estimate of Theorem \ref{bounds} as soon as Theorem \ref{weight} is proved.
+
+\subsection*{A transfer valid also at the smaller heights}
+Without a common set of sites, count pairs consisting of an optimal board and a \(j\)-subset of sites where the board is below two. Once the output and the subset are given, subtraction recovers the input. Hence
+\[
+ A_m(n,0)\binom{\lceil mn/2\rceil}{j}
+ \le \A\binom{mn}{j}.
+\]
+For \(mn\ge4j+1\), the ratio of the right binomial coefficient to the left is at most \(4^j\), by comparing individual factors. This constant has no effect after taking roots. The proof needs only fixed \(j\). The estimate makes no assertion for excess proportional to the width.
+\newpage
+\section{The exponential upper estimate}
+We first describe the weighted path argument common to the upper estimates. For \(m\ge13\), the regular moves of a nine-row strip lie in a fixed list of directed edges. Encode a state by its integer tag. The file \id{SpectralData} supplies a list of outgoing tags and numbers \(d_i(k)\) for \(0\le k\le10\). For each selected edge its target is covered and its source satisfies
+\[
+ d_i(0)=1,\qquad \sum_{l\in\mathrm{out}(i)}d_l(k)=d_i(k+1)
+ \quad(0\le k<10),\qquad d_i(10)\le2d_i(5)+1.
+\]
+These are integer checks. Set \(r=\lam^{1/5}\), \(b_i(k)=d_i(k+5)+(\sqrt2-1)d_i(k)\) and
+\[
+ V_i=\sum_{k=0}^4 r^{4-k} b_i(k).
+\]
+For a source in the list, \(b_i(5)\le \lam b_i(0)\), using
+\(2+\sqrt2-1=\lam\) and \(\lam(\sqrt2-1)=1\). On shifting the five summands we obtain
+\[
+ \sum_{l\in\mathrm{out}(i)}V_l\le rV_i.
+\]
+The weights are positive and bounded on the finite states. For a pair of strip states use their product. The sum of the weights of possible regular successor pairs is at most \(r^2=\R\) times the current product. Restrictions on the two simultaneous transitions only decrease this sum.
+
+\begin{lemma}\label{rare}
+Suppose each board of width \(n\) is described by a path with at most \(B\) exceptional steps. Given its history, each regular successor label determines the next column. Assume the positive label weights range between two fixed positive constants, with successor sum at most \(\R\) times the current weight. If each exceptional step has at most \(D\) possible continuations, the number of boards is \(O(n^B\R^n)\) for fixed \(B,D\) and a bounded number of initial choices.
+\end{lemma}
+\begin{proof}
+For a run of length \(a\), iterating the weight inequality bounds the number of continuations by \(H\R^a\), where \(H\) is the ratio of extreme weights. Prescribe \(b\le B\) exceptional positions. The \(b+1\) intervening runs and \(b\) exceptional steps give at most \(H^{b+1}D^b\R^{n-b}\) continuations. Sum over the \(\binom nb\) choices and \(b\). Counting a board several times in this estimate is harmless.
+\end{proof}
+\newpage
+\subsection{When do the two strip labels suffice?}
+For \(13\le m\le17\), the two outer nine-row strips cover the board. At a regular step their two labels determine all entries of the next column. A step is charged if either edge lies outside the selected list. In this range the bookkeeping can use an 18-row array obtained by writing out both strips, duplicating their overlap. The original array follows by keeping just one copy of each duplicated row.
+
+For instance at height 13 the one-sided linear cost on ten entries has coefficient vector
+\[
+ (1500,1500,1500,1481,1393,1181,750,319,107,19)
+\]
+and constant term \(-4200\). Adding the reversed cost gives \(300(5\sum_i b_i-28)\), by pairing coefficients in the overlap. The potential inequality for the strip and its reverse telescopes to
+\[
+ \#\{\text{charged steps}\}\le 300Q+140000
+\]
+for the internal accounting in \id{ThirteenSum}. With endpoints included, \id{ThirteenUpper} and \id{DoubleUpper} each bound the number needed for the count by \(151000+1500j\) when \(w(x)\le\T+j\). The large constant allows considerable slack. This estimate uses the counting graph. The edge lists used later to prove the sharper weight threshold have a different purpose.
+
+For \(m=18+h\) the strips leave \(h\) rows. The nonnegative charges in \id{Penalty} include the strip costs, the unused part of the inner contribution \(15(x-z)\) and the central excess. The initial and terminal strip inequalities account for both ends. In particular \id{Stationary.few_errors} in \id{Typical} bounds the sum of errors for \(w(x)\le\G+j\) by
+\[
+ 1438+630h+75(9+j).
+\]
+Here a separately constructed weight upper bound suffices. We may mark a further bounded number of columns at the two ends.
+
+At a zero-error internal step the transition fixes the adjacent inner entry by equality \(x=z\). The central equations are exact. If two histories coincide through the current column, the next entry in any central row is forced by
+\[
+ x_{i,t+1}=2-x_{i,t-1}-x_{i,t}-x_{i-1,t}-x_{i+1,t}.
+\]
+The two successor labels determine the remaining entries. This is the uniqueness used by \id{NextUnique}. At an exceptional step one can specify the whole next column in at most \(3^m\) ways. Lemma \ref{rare} gives the required upper bound for every fixed height at least 13 once the constructions of weight at most \(\T\) are available.
+\newpage
+\section{Heights eleven and twelve}
+Here the argument uses a full-height transfer. Let \(\gamma(b)=5\sum b_i-(2m+2)\). The sum of these charges is \(Q\). Each of the two certificates specifies a set \(S\) of 90 core states and a potential \(v\) with
+\begin{equation}\label{small}
+ v(s)+\ind_{\{s\notin S\}}\le64\gamma(t.\mathrm{last})+v(t)
+\end{equation}
+on every legal transition. At a state with zero remaining need, \(v\le0\). The table includes lower bounds at the start. For \(s=(b,g)\in S\) the reverse comparison uses \(\bar s=(b,h(b)-g)\) and verifies
+\[
+ v(\bar s)+64\gamma(b)+v(s)>960.
+\]
+Indeed if the next column covers \(g\), the actual reverse need is at most \(h(b)-g\). Imposing the larger need is safe for the previous column since \(a_i\ge h_i(b)-g_i\). Thus both outward paths used in the comparison are feasible.
+
+A path meeting \(S\) has \(64Q>960\) by summing outwards and counting the shared column once. If it never meets \(S\), every internal transition pays at least one in \eqref{small}. The start bound and the end inequality give the same conclusion for \(n\ge4426\) (\id{SmallPrice.long_lower}). Hence \(Q\ge16\), which gives
+\[
+ \G\ge \left\lfloor\frac{(2m+2)n+20}{5}\right\rfloor.
+\]
+Indeed \(\lceil(a+16)/5\rceil=\lfloor(a+20)/5\rfloor\) for integral \(a\).
+
+\subsection*{Coverage of the potential table}
+Split a column into lengths \(m-6\) and 6. The fragment encodings have 1595 possibilities at length five and 6538 at length six. Range and injectivity are proved in \id{SmallIndex} and \id{SmallUnique}. The move at the first lower cell includes the outstanding demand from the final upper cell. The bit permutations used between sweeps are verified as transpositions. Each local inequality advances the sweep by one cell. Their composition in \id{SmallSweep} and \id{SmallLink} gives \eqref{small} for arbitrary legal states, including states absent from a minimizing path. In particular the proof does not infer coverage from observed optima.
+\newpage
+\subsection{The matching lower count}
+A second finite check supplies four junctions, lists of distinct five-column blocks and end pieces for each residue of \(n\) modulo five. Each concatenation follows compatible junctions and has \(Q\le20\). The terminal pieces close all outstanding demands. Distinct choices give different column words by the block decoding in \id{SmallFamily}. Let
+\[
+ (a_0,b_0)=(1,0),\qquad
+ (a_{t+1},b_{t+1})=(3a_t+4b_t,2a_t+3b_t).
+\]
+The row inequalities of \id{SmallData11} and \id{SmallData12}, iterated in \id{SmallMany}, give for every \(n\ge33\) a family of size at least \(a_t/24\) with \(5t+33\ge n\). Since \(a_t\ge b_t\ge0\) by induction and
+\(a_t+\sqrt2 b_t=\R^{5t}\), the size is at least
+\[
+ \frac{\R^n}{72\R^{33}}.
+\]
+The bound \(Q\le20\) implies weight at most \(\lfloor((2m+2)n+20)/5\rfloor\). Combined with the previous lower bound on weight it gives equality for \(n\ge4426\) and proves that every member is optimal in that range.
+
+\subsection{The upper count}
+On an optimal path \(Q\le20\). The accumulated integral loss in the transition inequality, including the charge for leaving the core regime, is bounded by 4744 in \id{SmallPrice.bounded_loss}. To see the scale of this bound, the initial potential is at least \(-1800\), the first charge at least \(-26\) and the final potential at most zero. Thus \(64(20+26)+1800=4744\). The same estimates give \(64Q\ge4425-1800-64\cdot26=961\) on a long path avoiding the core.
+
+Each run of tight core transitions lies in a checked graph on 90 states. All pairs are tested for coverage. For its adjacency operator \(M\), the integer tables give a positive vector \(u=x+\sqrt2 y\) with \(M^5u\le(3+2\sqrt2)u\). Thus
+\[
+ v=\sum_{i=0}^4\R^{4-i} M^iu\quad\text{satisfies}\quad Mv\le\R v.
+\]
+Break the path at charged moves, allowing also the incident moves that enter or leave a core run. The number of breaks is bounded. Lemma \ref{rare} now gives a polynomial times \(\R^n\) for the optimal count. For fixed positive excess the same telescoping argument adds at most \(320j\) units of loss. The full candidate list in \id{SmallRoot} uses the allowance \(6162+640j\), including the initial state and transitions incident to exceptional steps.
+\newpage
+\section{Directed prices at overlapping cuts}
+We now justify eventual equality with \(\T\) at heights 13 through 17. Write \(F(r)=300(5w_{\le r}-(2m+2)r)\) for the charge through column \(r\). If a board is strictly lighter than \(\T\), then
+\begin{align*}
+ F(n)&\le B_m(n\bmod5),\\
+ B_m(a)&=300\big(2m-((2m+(2m+2)a)\bmod5)-5-5I_m(a)\big).
+\end{align*}
+The subtraction of an extra five inside the parentheses accounts for a full unit of weight below the target.
+
+\subsection{A finite induction for unbounded widths}
+A directed pair \(p\) contains the two strip states at the next column. Add a balance \(\beta(p)\) to \(F(r)\). The potential inequalities make this account nondecreasing along a physical board. Set \(\phi(r)=r\) for \(r<30\) and \(30+(r\bmod5)\) thereafter. The 35 rows of a prefix certificate consist of prices \(L_i(p)\) and a cap \(U\). Their obligations are
+\begin{enumerate}
+\item \(L_0(p)\le\beta(p)\) for every possible first pair,
+\item \(L_i(p)\le U+1\) everywhere,
+\item when \(L_i(p)\le U\), every admissible hop to \(q\) satisfies
+\[
+ L_{i'}(q)\le L_i(p)+F(r+1)-F(r)-\beta(p)+\beta(q),
+\]
+where \(i=\phi(r)\) and \(i'\) is its successor, including \(34\to30\).
+\end{enumerate}
+Induction gives \(L_{\phi(r)}(p)\le F(r)+\beta(p)\). In the omitted high-price case the old account is already at least \(U+1\), so monotonicity and the cap prove the next inequality. Integer prices matter in this argument.
+
+Subtracting \(\beta(p)\) and rounding upwards to the class of \(-300(2m+2)r\) modulo 1500 gives a lower price for \(F(r)\). The residue is forced by the integer prefix weight. On the right we apply the same proof to the reversed board, reconstructing its needs from the two actual columns. At a cut after \(r\) these two prefix charges sum to \(F(n)\). The join test requires that the sum of lower prices exceed \(B_m((a+b)\bmod5)\) for the two residues \(a,b\). The test covers all 25 residue pairs. The periodic part is justified by the wraparound inequality, independently of how the table was found.
+\newpage
+\subsection{Forcing a priced cut from width 470}
+For \(14\le m\le17\), use height-dependent weights with \(K=300\) and \(W_1=\cdots=W_5=300\). The two costs \(D(b)+W_9x\) in opposite row orders add to \(300(5\sum_i b_i-2m-2)\) on every actual column. This is a coefficient identity even in the overlap. For example at height 14 the first nine coefficients are
+\((1500,1500,1500,1500,1425,1140,855,645,360)\), followed by 75 for the inner neighbour. The constant is \(-4500\) on each side.
+
+For each side the finite witness supplies a potential \(R\), an edge list \(E\), a starting bound \(S\) and a fee \(f\). Its inequalities are
+\begin{align*}
+ D(s)+R(s)&\ge S &&\text{at entry},\\
+ R(s)+f\ind_{\{(s,t)\notin E\}}&\le D(t)+W_9z(s,t)+R(t) &&\text{on a hop},\\
+ R(s)&\le W_9 x &&\text{at exit}.
+\end{align*}
+Here \(D(s)\) abbreviates \(D(s.\mathrm{last})\). The hop uses the inner neighbour of the column being left. Summing and using \(x\ge z\) proves that the actual charge pays both starting bounds and every fee.
+\begin{center}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}rcrrrrr@{}}
+\toprule
+\(m\)& \(W_6,W_7,W_8,W_9\)& \(S\)& \(f\)& \(|E|\)& \(2S+411f\)& \(\max B_m\)\\
+\midrule
+14&225,165,135,75&1248&12&134&7428&6000\\
+15&300,195,150,105&1576&14&97&8906&7500\\
+16&300,300,150,150&1723&13&68&8789&8100\\
+17&300,300,300,150&1723&13&68&8789&8700\\
+\bottomrule
+\end{tabular}
+\end{center}
+If no cut \(30\le r\le n-30\) uses listed edges on both sides, at least \(n-59\ge411\) fees are paid. The final two columns of the table contradict \(F(n)\le B_m(n\bmod5)\). At a cut where both edges are listed, the finite join test checks overlap, inner demands and the rounded prices above. Only the forward edges have to be listed. The right price uses the reconstructed reverse state. This rules out a lighter board in both cases.
+
+\subsection*{Height 13}
+Here \id{Done13} uses a separate table with cap 11340. The bounded number of unselected steps forces a regular interior cut for \(n\ge302062\), as formalized in \id{ThirteenTable}. The same directed pricing argument proves \(\G\ge\T\) there. This eventual statement suffices for the growth rate.
+\newpage
+\section{The weight certificate for separated strips}
+Let \(m=18+h,\ n=18+w\), and put \(N=(2m+2)n+2m\). We explain the half-board argument first at \(21\le m\le63\). A putative board of weight \(W<\T\) produces two integers \(L,R\). The following are the mathematical fields of \id{HalfCertificate} in \id{Bridge}.
+\begin{align}
+ L+R&\le17(5W-N),\label{half}\\
+ m\not\equiv4\pmod5&\ \Longrightarrow\ L,R>-43,\label{regular}\\
+ m\equiv4\pmod5&\ \Longrightarrow\ L,R\ge-69.\label{special}
+\end{align}
+In the last case, if both charges are at most \(-67\), the recorded six-cell views must be compatible and their phase indices \(p,q\) satisfy
+\[
+ n\equiv31+p+q\pmod5.
+\]
+The finite compatibility check \id{Meeting.residue} forces this residue to be four.
+
+\begin{lemma}
+These fields are incompatible with \(W<\T\).
+\end{lemma}
+\begin{proof}
+In the ordinary case \(5W-N\le-5\), so \(L+R\le-85\), whereas \eqref{regular} gives at least \(-84\). If \(m\equiv4\), then \(N\equiv3\pmod5\), giving \(5W-N\le-8\). Consequently \(L+R\le-136\). By \eqref{special} neither can exceed \(-67\). The compatibility condition now gives \(n\equiv4\). The indicator in the target subtracts one more unit, hence \(5W-N\le-13\). This contradicts \(L+R\ge-138\).
+\end{proof}
+
+\subsection{Producing a cut on a legal board}
+The closed strip inequalities in \id{Stationary} use a starting credit of 91, scale 15 and a unit penalty for a transition outside the selected list. The open strip inequalities allow an unknown neighbour at an end, with a repair term at entry and residual demand at exit. Applying them in the transverse direction pays for the two ends of the middle region. The combined accounting in \id{Stationary.locate} bounds the sum of the two edge penalties and the central column errors by 403 on a putative lighter board for \(1\le h\le45\).
+
+There are \(w-12\ge440\) choices \(w=l+1+r\) with \(l,r\ge6\). Hence some such cut has zero central excess and selected transitions on both strips. The cut belongs to the given board, so its forward and reversed labels necessarily come from the same neighbouring columns.
+\newpage
+\subsection{Initial prices, pruning and the meeting condition}
+Read the board inwards from each vertical end. The key at a step contains the two strip identifiers and a word describing the middle. The initial cost includes the end and corner terms. Differences of adjusted potentials make each update nonnegative. At a cut with selected transitions, the two opposite adjustments and the central contribution satisfy the joining inequality. Adding the costs and applying the full-board identity gives \eqref{half}. The Lean steps \id{cut_both} and \id{Ledger.budget} apply to those actual columns.
+
+There are two different coverage issues.
+\begin{enumerate}
+\item At the initial end, every affordable physical front must yield an admissible row of the certificate. The corner witness checks possible interfaces on both orientations. The sparse sweep bounds the partial price, keeps the applicable interface and joins the two ends. In \id{RealInitial} the last row used is \(h-1\). The row and its price are obtained from the actual front by the coverage lemma. The graph checks, price bounds, root list and row checks are combined in \id{SweepReduction}. This proves the initial condition for every \(3\le h\le45\).
+\item At later steps, the three consecutive physical columns satisfy the local legality predicate. The replay inequalities cover every affordable successor of a retained key. A cost above the relevant threshold cannot become affordable again, by monotonicity. The endpoint bounds yield \eqref{regular} or \eqref{special} and, at cost at most \(-67\) in the special case, membership in a phase list. For \(m\equiv4\) in this range \(h\ge6\), so the six-cell projection exists.
+\end{enumerate}
+For each side the phase is determined by the length beyond the first six steps. Since \(n=18+l+1+r\), subtracting six from each length explains the constant 31. Exact central equations at the common cut give the test \id{match6}. The formal implication from a hypothetical cheap board to all the fields is \id{Transfer.half_actual} in \id{MiddleLower}. The contradiction proves the weight lower bound.
+
+\subsection*{Short central regions}
+For \(m=18\) an empty middle requires a separate join of the facing boundaries. The paired nine-coordinate check in \id{SeamDone} and the start inequality in \id{From18} yield the ordinary bound on either side. At 19 the ordinary six-cell projection is unavailable. Instead \id{Nineteen} uses pairs of forward and reconstructed reverse strip identifiers and checks the resulting phase compatibility directly. At 20 the two-row middle uses its own initial coverage and exclusion in \id{TwentySeed} and \id{TwentyRoot}. In each case the arithmetic uses the corresponding branch of the preceding lemma.
+\newpage
+\subsection{Unbounded height}
+For \(h\ge46\) the length of the middle word is unbounded. The proof replaces the finite range of initial row tables by checks on end views. The initial coverage argument in \id{ConeInitial} charges any additional required cost before using an end view. The two corner interfaces come from the same viable front. Nonnegative excess on each side validates the comparison with the price of that front.
+
+In residues \(m\bmod5\in\{0,1,2,3\}\), suppose that the cost after at least four steps is at most \(-43\). Monotonicity puts each of the first four steps under this threshold. The successive end views retain \(5-j\) entries at step \(j\), for \(0\le j\le4\). The local implication in \id{ConeReal} covers each transition of a physical triple. The final layer excludes such a view, proving \id{ConeExclude.ordinary_long}.
+
+If \(m\equiv4\), then \(h=6+5a\) for an integer \(a\ge8\). For a putative end cost at most \(-67\), the initial check implies the periodicity condition on the middle word. The invariant of \id{ConeCyclic} at step \(j\) is
+\[
+ P_j\ge-69,\qquad
+ \exists v\quad ((s_1,s_2,v),-69)\in\mathrm{sheet}(j\bmod5),
+ \qquad u_j=\mathrm{expand}(v,a).
+\]
+Here \(P_j\) is the current cost, \(s_1,s_2\) are its strip identifiers and \(u_j\) is the full middle word. The expansion repeats a period of five with the checked end data. The lemma \id{cyclic_step} preserves the invariant for every physical triple whose updated cost remains at most \(-67\). Induction therefore works for arbitrary length and for every permitted \(a\). Projecting the expanded word gives the six entries needed for the meeting test, with phase \((j-6)\bmod5\) for \(j\ge6\). Higher costs already satisfy the floor and need no such witness.
+
+The long-height cut and the resulting two end bounds are combined by \id{Cone.exact_bound} and \id{Cone.bound_all}. This completes the lower bound for all \(m\ge18\). The seed construction supplies the reverse inequality. Together with the four overlapping cases this proves Theorem \ref{weight}. Transposing a labelled board preserves every closed neighbourhood sum and its weight. Applying the same argument after transposition gives the stated symmetric range.
+
+\subsection*{Why the finite checks extend}
+The width induction uses an explicit return from the last phase to the first periodic phase. The height induction uses an equality of full words with their expansions and a proved transition on those expansions. Both steps require coverage of all physically possible low-cost successors. Sampling more widths or heights alone would establish neither statement.
+\newpage
+\section{Completion and verification}
+\begin{proof}[Proof of Theorems \ref{main} and \ref{bounds}]
+For \(m\ge14\) the weight formula and Lemma \ref{common} give the stated lower bound. The weighted path argument gives the upper estimate. At height 13 the eventual formula, \eqref{wordbound} and the transfer by subsets give a positive constant times \(\R^n\) as a lower bound, with the same form of polynomial upper estimate. At heights 11 and 12 apply the four-junction construction, the transfer and the full-height graph estimate. Thus for each fixed pair \(m,j\) there are positive constants \(c,C\) and a nonnegative integer \(k\) such that eventually
+\[
+ c\R^n\le \A\le C n^k\R^n .
+\]
+Taking logarithms, dividing by \(n\) and using \((\log n)/n\to0\) gives the limit after exponentiation. The eventual lower bound ensures positivity. The specialization \(j=0\) counts optimal boards.
+\end{proof}
+
+\subsection*{Formal statement and audit trail}
+Open \id{CompleteGrid.lean} and see the namespace \id{RectangleAudit}. The function representation uses columns first. The proofs in \id{MemoGridDefinition} compare the explicit zero-extended neighbourhood, double sum and universal optimality predicate with the transfer formulation. In particular the optimality statement quantifies over all legal boards.
+\begin{center}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Declaration & Conclusion\\
+\midrule
+\id{labelled_optimal_root} & Root limit for direct optimality\\
+\id{labelled_layer_root} & Root limit for direct excess counting\\
+\id{labelled_weight} & Characterization of optimal boards\\
+\id{grid_optimum}, \id{grid_roots} & Limits using the cardinality function\\
+\id{grid_weight}, \id{grid_weight_both} & Weight formula and transpose\\
+\id{grid_binomial} & Injective subset construction\\
+\id{grid_lower} & Explicit polynomial lower estimate\\
+\id{grid_count_bounds} & Eventual two-sided estimates\\
+\bottomrule
+\end{tabular}
+\end{center}
+The data files supply witnesses. Packed values are read into Lean expressions, and the logical obligations are proved for the expressions used. The final statements have no certificate premises. The expected dependency list for each is \id{propext}, \id{Classical.choice} and \id{Quot.sound}, the standard Lean axioms used here. Hashes identify the inputs. The declaration proofs establish the mathematical claims.
+\newpage
+\appendix
+\section{Reproducing the formal proof}
+The V1 source distribution includes all 2766 research modules and 294 compressed witnesses. The original verification used Lean 4.33.1 and precompiled upstream libraries. The accompanying source edition supplies the dependency revisions and a separate build script. The original run and a new build have distinct manifests.
+
+\subsection*{Checking the inputs}
+From the V1 directory, use Python 3.12 to check every source and every decompressed witness. The second command also restores the binary files under \id{project}.
+\begin{verbatim}
+python -B Prepare.py
+python -B Prepare.py --restore
+\end{verbatim}
+\subsection*{Independent build}
+Follow \id{REPRODUCE.md} to prepare the pinned Lean and Mathlib environment. Use PowerShell 7.2 or later on Windows x64. From the V1 directory, after restoring the witnesses and preparing the dependencies, run
+\begin{verbatim}
+cd versions
+lake env pwsh -NoProfile -File ../Verify.ps1
+\end{verbatim}
+The verifier checks the manifest, probes imports and builds modules in dependency order. Append \id{-Resume} to continue after interruption. For a fresh run use a new working directory.
+
+\subsection*{Acceptance criteria}
+Read \id{build/timeline.log} for the module sequence, and inspect the ten dependency lines in \id{build/logs/CompleteGrid.log}. The extra replay of the entry module by \id{leanchecker} is recorded in \id{build/replay.log}. The verifier writes \id{build/PASS.txt} only after all required checks succeed. An individual compilation or a successful hash check does not certify the full run.
+
+\subsection*{Scope}
+This manuscript describes the reductions and finite checks for the three stated results. No claim of a smallest threshold, exact subexponential asymptotics, convergence of consecutive ratios or growth with two varying dimensions is made. The archived verification predates this repackaging. Its acceptance record applies to the original development. GPT-6.2 Astra and GPT-6.3 Astra identify AI assistance. Sakura is the human contributor.
+\newpage
+\section{How a packed witness proves a universal inequality}
+We detail the strip fee check because a list of inexpensive edges by itself would give no guarantee that all other edges pay the fee. Fix a height in the range 14 through 17. Let \(M_a\) be the integer table after \(a\) local replacements, \(0\le a\le9\). Write \(C\) for the subtracted constant in \(D\) and \(o\) for the offset in the potential, so \(R(s)=M_9(s)-o\). For a physical transition \(s\to t\) let
+\[
+ H(s,t)=D(t)+C+W_9z(s,t).
+\]
+Thus \(H\) is a sum of nonnegative local charges. The encodings between the endpoints mix the old and new digits. Each of the nine checks bounds the old table entry by the new entry plus that local charge. Summing gives
+\[
+ M_0(s)\le M_9(t)+H(s,t).
+\]
+The implementation compares several 16-bit fields at once. The theorem \id{Pack.Fine.one} recovers the individual inequality for each allowed digit and active field. Its hypotheses include the field mask and index bounds. The transition proof instantiates those hypotheses with the encoding of the arbitrary physical hop.
+
+Let \(J\) be the set of source addresses of listed edges. The initial comparison proves
+\[
+ M_9(s)+C+f\le M_0(s)+f\ind_{\{\mathrm{addr}(s)\in J\}}.
+\]
+For an address outside \(J\), the two inequalities give the full fee. For an address in \(J\), they already give the zero-fee inequality. The remaining obligation concerns exactly the successors satisfying
+\[
+ M_9(t)+H(s,t)<M_9(s)+C+f .
+\]
+The bounded search uses the integer cutoff one less than the right side. The suffix inequalities lower-bound the price of every completion of a partial replacement. They justify discarding a branch whose lower bound exceeds that cutoff. For the retained successors the check requires both tags in a single listed pair. Injectivity of the source address and of the state tags converts the result back to membership of \((s,t)\) in \(E\). This is the implication \id{cheap_mem} of \id{MemoFineProof}.
+
+Consequently every unlisted edge pays the full fee, even if its source also has listed successors. Entry is checked with a virtual predecessor of zero need and exit with the actual allowed last-column demand. The declarations \id{start_bound}, \id{advance_bound} and \id{terminal} together prove the three inequalities used in the cut argument. This separation also permits the witness generator to be replaced without changing the mathematical proof.
+\end{document}
+
+
+
+

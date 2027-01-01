@@ -1,0 +1,62 @@
+import Coverage
+namespace RectangleAudit.Cut
+open StripGeneral.Rectangle Ledger Physical Pruning Pruning.ReplayData Band CutData Finset
+noncomputable section
+variable {h w : ℕ}
+
+structure Evidence (h : ℕ) where
+  closed : Band.Proof
+  selectedOnly : ∀ s t, closed.good s t → (s,t) ∈ selected
+  free : Free.Table
+  tables : Checks h
+
+theorem from_board (E : Evidence h)
+    (lo : 21 ≤ 9+h+9) (hi : 9+h+9 ≤ 63) (hn : 470 ≤ 9+w+9)
+    (x : B h w) (hx : Legal x) (hw : wt x < target (9+h+9) (9+w+9)) :
+    Nonempty (HalfCertificate (9+h+9) (9+w+9) (wt x)) := by
+  obtain ⟨fl,fr⟩ := Free.bounds E.free.toProof x hx (by omega) (by omega)
+  obtain ⟨i,j,il,jl,len,zero,good⟩ := Band.locate_good E.closed x hx hn hw fl fr
+  let C := E.tables
+  let l := track x false C.id C.rest
+  let r := track x true C.id C.rest
+  have h₁ : EndBound (9+h+9) i (l.key i) (l.cost i) := finish C x hx lo hi false i il (by omega)
+  have h₂ : EndBound (9+h+9) j (r.key j) (r.cost j) := finish C x hx lo hi true j jl (by omega)
+  refine ⟨⟨l.cost i,r.cost j,?_, fun hm => ⟨h₁.1 hm,h₂.1 hm⟩,
+    fun hm => ⟨(h₁.2 hm).1,(h₂.2 hm).1⟩,?_⟩⟩
+  · simp only [Track.cost,Bool.false_eq_true,if_false,if_true]
+    rw [show w-1-j=i by omega]
+    exact Ledger.budget x hx i j len _ _
+      (cut_both x hx C.id C.rest i j len (fun bot => E.selectedOnly _ _ (good bot)))
+  · intro hm hl hr
+    obtain ⟨p,hp,ep,mp⟩ := (h₁.2 hm).2 hl
+    obtain ⟨q,hq,eq,mq⟩ := (h₂.2 hm).2 hr
+    refine ⟨p,hp,q,hq,_,mp,_,mq,?_,by omega⟩
+    have hh : 6 ≤ h := by omega
+    simp only [project,Track.key,prior,index,if_true,if_false,Bool.false_eq_true,take_word _ h _ _ hh]
+    rw [show 9+w-j=10+i by omega,show 8+w-j=9+i by omega]
+    exact match_board x hx hh (by omega) zero
+
+theorem lower (E : Evidence h)
+    (lo : 21 ≤ 9+h+9) (hi : 9+h+9 ≤ 63) (hn : 470 ≤ 9+w+9) :
+    target (9+h+9) (9+w+9) ≤ G (9+h+9) (9+w+9) := by
+  obtain ⟨x,hx,eq⟩ := ((weight_iff (m:=9+h+9) (n:=9+w+9) _).mp rfl).2
+  by_contra! he
+  obtain ⟨c⟩ := from_board E lo hi hn x hx (eq.trans_lt he)
+  have bound := Closure.exclude (9+h+9) (9+w+9) (wt x) _ rfl c.left c.right
+    c.budget c.empty c.floor4 (by
+      intro hm hl hr
+      obtain ⟨p,hp,q,hq,a,ha,b,hb,t,e⟩ := c.cover hm hl hr
+      exact e.trans (Meeting.residue p q a b hp hq ha hb t))
+  exact (not_lt_of_ge bound) (eq.trans_lt he)
+
+theorem lower_general (m n : ℕ) (lo : 21 ≤ m) (hi : m ≤ 63) (hn : 470 ≤ n)
+    (E : Evidence (m-18)) : target m n ≤ G m n := by
+  simpa only [show 9+(m-18)+9=m by omega,show 9+(n-18)+9=n by omega] using
+    (lower (w:=n-18) E (by omega) (by omega) (by omega))
+
+#print axioms coverage
+#print axioms finish
+#print axioms from_board
+#print axioms lower_general
+end
+end RectangleAudit.Cut

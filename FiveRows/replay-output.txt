@@ -1,0 +1,2 @@
+{"independent":{"verified":190,"example":223344,"until":416},"graph":[1595,161572],"shift":"D40 = D30 + 23","fifthDifferences":"zero at every state for widths 68 to 77","countFormula":"verified for widths 49 to 190","countAt1000005":"8342837113033671984"}
+{"at1000004":"16","at1000005":"8342837113033671984","at48":154570,"extrapolationAt48":"153416"}

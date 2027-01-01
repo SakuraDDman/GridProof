@@ -1,0 +1,741 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,booktabs,geometry,hyperref}
+\geometry{margin=1in}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Del}{\Delta}
+\title{Counting optimal and near-optimal integer $\{2\}$-dominating functions on five-row grids}
+\author{Research draft for independent review}
+\date{14 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We count the integer $\{2\}$-dominating functions on $P_5\square P_n$
+whose weight exceeds the minimum by a fixed integer $j\ge0$.
+For each $j$ the count is eventually a quasipolynomial of least period
+ten and degree $5j+4$. Its first permanent width is 49 for $j=0$
+and $50j+39$ for $j>0$. We give all ten polynomials for $j=0$.
+We decompose the labelings at visits to a periodic word, using reflection
+to choose ten-column extensions independently. A second, signed transfer
+counts the discrepancy from polynomial continuation and determines the
+last exceptional width. After a width shift we also obtain polynomial laws for every fixed
+upper diagonal of the Newton coefficient array, valid from its first entry.
+We also determine the exact onset of periodicity modulo every integer
+$m\ge2$. In particular the last odd count occurs at width
+$30j+45-6(j\bmod 2)$. The proofs use explicit finite integer computations.
+\end{abstract}
+
+\section{Problem and results}
+A labeling assigns each vertex a value in $\{0,1,2\}$. Its weight $W$
+is the sum of the labels. It is feasible if the sum over every closed
+neighborhood is at least two. Both paths have open ends, and coordinates
+are distinguished. The least feasible weight is denoted by $\gamma(n)$.
+For $j\ge0$ write $A_j(n)$ for the number of feasible labelings of
+weight $\gamma(n)+j$. The upper limit two on each label matters when
+$j>0$.
+
+Lee and Liu studied the optimization problem on grids \cite{lee}.
+Fang \cite{open} proved
+\[
+ \gamma(n)=\left\lfloor(23n+26)/10\right\rfloor
+ -{\bf1}_{\{2,3,5,6,8,9,12,15,18\}}(n).
+\]
+The periodic word and the marked transfer graph used below come from
+Fang's analysis of cylinders and of exceptional windows on open
+strips \cite{cyl}. We use these objects to count labelings.
+For related counting methods see Mertens \cite{mertens} on ordinary
+dominating sets and Krieger, Rampersad and Shallit \cite{krs} on growth
+of regular languages. In this problem we need the degree separately
+on each residue class, the leading coefficients and the precise end
+of the transient.
+
+\begin{theorem}\label{main}
+For $j\ge0$, the eventual quasipolynomial for $A_j$ has least period
+ten. The degrees in order of $n\bmod 10$ are
+\[
+ (1,0,3,2,0,4,2,1,4,3)+5j(1,1,1,1,1,1,1,1,1,1).
+\]
+The smallest $N$ for which it agrees with $A_j(n)$ for all $n\ge N$
+is $49$ if $j=0$ and $50j+39$ otherwise.
+\end{theorem}
+
+To separate length and weight, put $e=10W-23n$ and let $C_e(n)$ be the
+number of feasible labelings with this excess. Necessarily $n\equiv3e
+\pmod {10}$. In statements concerning fixed $e$ we restrict to this
+progression. Write $\Del_h f(n)=f(n+h)-f(n)$.
+
+\begin{theorem}\label{fixed}
+For $e=17+2k$ or $18+2k$, $k\ge0$, there is a polynomial $P_e(n)$
+of degree $k$ with $\Del_{10}^kP_e$ respectively $2$ or $16$.
+For $e<17$ put $P_e=0$. There are no feasible labelings for $e<11$.
+For every $e\ge11$ the last positive width with $C_e(n)\ne P_e(n)$ is
+\[
+ b(e)=3e-30+10\max\{0,\lfloor(e-27)/5\rfloor\}.
+\]
+At that width $C_e(n)>P_e(n)$.
+\end{theorem}
+
+\section{A marked graph}
+Encode a column $b$ by its five ternary digits, top digit most significant,
+and put $q(b)=10\sum_i b_i-23$. With zero exterior rows define
+\[
+ d_i(a,b)=\max(0,2-a_i-b_{i-1}-b_i-b_{i+1}).
+\]
+A column $c$ may follow $(a,b)$ exactly when $c\ge d(a,b)$ coordinatewise.
+Start with $(0,b)$ for each real first column $b$ and accept when $d=0$.
+This tests the last column even at width one. Each feasible labeling gives
+one accepted path by reading its columns, and conversely.
+
+Use the word of \cite{cyl} indexed modulo 20,
+\[
+\begin{split}
+ B={}&(4,90,91,28,30,84,91,10,108,7,\\
+      &108,10,91,84,30,28,91,90,4,135).
+\end{split}
+\]
+Mark the pair $K_i=(B_i,B_{i+1})$ by $i$ and all other pairs by a null
+symbol. Store only $(b,d(a,b),\mathrm{mark}(a,b))$. The stored information
+determines every outgoing transition, including the next mark. There
+are 1615 vertices and 163588 edges. The twenty pairs are distinct.
+None is initial or accepting. Call the edge from $K_i$ reading $B_{i+2}$
+regular. All twenty are legal. Reflection in the horizontal midline sends
+$K_i$ to $K_{i+10}$. Define $H_i$ by repeating
+$(0,7,4,1,-2,5,2,-1,6,3)$ twice. Then
+$H_{i+1}-H_i=q(B_{i+2})$.
+
+\section{Pieces and generating functions}
+Split at successive visits to marked pairs. A path without a visit has
+type $U$. Otherwise retain the prefix $P$ through the first visit, the
+suffix $X$ after the last visit and every nonregular excursion $D$ from
+a marked pair to its next marked pair. A single nonregular step between
+marks counts as an excursion. The pieces are separated by runs of regular
+edges of possibly zero length. Let $\ell$ count newly read columns in
+a piece. Its adjusted cost $a$ is their total $q$ plus $H$ at a marked
+start, minus $H$ at a marked end. Thus regular runs contribute zero and
+the costs sum to $e$. For $D,X$ retain one orientation, with starting
+index in $\{0,\ldots,9\}$. Retain both orientations of $P$.
+
+\begin{lemma}\label{pieces}
+The following minima, multiplicities at the two smallest candidate costs
+and independent slack minima hold.
+\[
+\begin{array}{c|rrrr}
+ &m=\min a&\#(a=m)&\#(a=m+1)&\min(5a-\ell)\\ \hline
+ P&6&2&8&26\\
+ D&2&1&0&7\\
+ X&11&1&4&53\\
+ U&11&4&2&52
+\end{array}
+\]
+\end{lemma}
+\begin{proof}
+This finite lemma is verified by \texttt{structure.py}. We describe the
+calculation to specify its proof obligations. Delete all regular edges.
+Start either with each first column or with a nonregular edge leaving a
+representative mark, charging the starting adjustment. Stop propagation
+on hitting any mark. A terminal without a mark permits both stopping and
+continuing. Relax tentative distances on edges, ending when no entry
+changes. Apply the end adjustment on reading out a mark. Use edge costs
+$q$ for the first column of the table and $5q-1$ with adjustments scaled
+by five for the last. Every tentative finite distance is witnessed by a
+path, and the final inequalities imply lower bounds by induction along
+any path. The integer sentinel $10^9$ exceeds the absolute cost of any
+simple path, since there are only 1615 vertices and individual absolute
+edge costs are below 400.
+
+The verifier also constructs a potential with $h(v)-h(u)\le5q(c)-1$
+for every remaining edge $u\to v$ reading $c$. Thus every cycle has
+strictly positive total $q$. To compute multiplicities, propagate counts
+by length, dropping a prefix only when its cost exceeds its vertex
+minimum by more than one. Replacing such a prefix by a cheapest one
+would improve any continuation by at least two. The positive cycle
+costs imply termination. The surviving paths give the two multiplicity
+columns of the table.
+\end{proof}
+
+Fix a list $(P,D_1,\ldots,D_d,X)$ of total adjusted cost $e$.
+There are finitely many such lists since $17+2d\le e$ and the slack
+bounds limit each length. At each join there is a unique $a_i\in[0,9]$
+matching the next starting index modulo ten. Choose $a_i+10t_i$ regular
+steps for any $t_i\ge0$, reflecting the next piece if required by the
+actual index modulo twenty. Its ending index modulo ten and its adjusted cost are unchanged since $H$ has period ten.
+Conversely all choices are recoverable from the visits and the intervening
+regular steps. This proves bijectivity, including when consecutive
+excursions have no regular edge between them.
+
+Writing $L$ for the total width at $t_i=0$ and $U_e(z)$ for the finite
+enumerator of avoiding paths gives
+\[
+ \sum_{n\ge1} C_e(n)z^n
+ = U_e(z)+\sum_{\mathrm{lists}}\frac{z^L}{(1-z^{10})^{d+1}}.
+\]
+The polynomial $P_e$ is therefore the sum over lists of
+$\binom{(n-L)/10+d}{d}$ interpreted as polynomials. Only lists with
+$d=k$ can contribute at degree $k$. For $17+2k$ there are two such
+lists. For $18+2k$ there are $8+2\cdot4=16$, since no return has cost
+three. Each contributes one to the $k$th difference with step ten.
+This proves the assertions on degree, and the minima rule out $e<11$.
+
+\section{Finding the last exception by signed counts}
+Fix one list. For $n\ge L$ its contribution already equals its polynomial.
+For $s=(L-n)/10>0$ the actual contribution is zero. Replace each regular
+run by a formal run of length $a_i-10r_i<0$, $r_i\ge1$, with sign $-1$
+per run. All joins are reversed together. Moving backwards along the core subtracts the raw cost of each
+step reversed. Its adjusted cost is still zero. The endpoint agrees
+modulo ten, so the same orientation rule applies. By counting compositions
+of $s$ into $d+1$ positive parts we obtain
+\[
+ (-1)^{d+1}\binom{s-1}{d}=-\binom{d-s}{d}.
+\]
+This is exactly the actual count minus its polynomial continuation.
+For $n\ge L$ no reversed choice exists. This elementary reciprocity
+argument (compare \cite{stanley}) counts formal objects only. We never
+delete columns from an actual labeling. Adding the avoiding paths
+therefore computes $C_e(n)-P_e(n)$.
+
+Let $g$ be the sum of absolute reversed lengths and set $w=5e-n$.
+For a reversed list, Lemma~\ref{pieces} gives
+$w\ge79+7d+g$. Avoiding paths have $w\ge52$ and $g=0$. Consequently
+the discrepancy is zero below slack 52, and only $g\le13$ is needed
+for slack at most 92.
+
+\begin{lemma}\label{signed}
+For fixed $w\le92$ the signed terminal sum $D(n,w)$ defined below
+satisfies $\Del_{25}^3 D(n,w)=0$ for $n\ge64$. It vanishes there for
+$52\le w\le83$. For $r=0,\ldots,4$ and $t\ge0$, its values at
+$(n,w)=(76+3r+25t,84+2r)$ are respectively
+\[
+ 8,\quad 8,\quad 202+48t,\quad324+64t,\quad
+ 3122+1476t+288\binom{t}{2}.
+\]
+\end{lemma}
+\begin{proof}
+The finite checks in this proof use \texttt{signed.py}. State $(u,w,g)$
+after $m$ actual column reads has marked-graph vertex $u$ and net width
+$m-g$. Initially use the first column $c$ with $w=5q(c)-1$ and $g=0$.
+At a nonmarked vertex read any legal next column $c$, adding $5q(c)-1$
+to $w$. At $K_i$ choose an integer $1\le t\le13-g$, move to $K_j$ for
+$j=i-t\bmod20$, and read any nonregular edge from there. Negate the
+multiplicity, increase $g$ by $t$, and add
+$5(q(c)+H_j-H_i)-1+t$ to $w$. This also accounts for an immediate return
+to a mark. Every visit forces exactly one reversed join, and there is
+none after the last read since a mark cannot be terminal.
+
+The verifier computes a potential $h$ on the modified graph satisfying
+$h(u)\le a+h(v)$ on each edge of slack increment $a$ and $h\le0$ on
+terminals. Ignore the cumulative limit on $g$ when checking the potential.
+By telescoping, discard states with $w+h(u)>92$. The retained state set is finite:
+$w+h(u)$ is nondecreasing along a path, has finitely many initial
+values and is bounded above by 92. The transfer on the
+resulting signed vectors $F_m$ is linear and independent of $m$.
+The computation checks every coordinate in the union of the four supports:
+\[
+ -F_{64}+3F_{89}-3F_{114}+F_{139}=0.
+\]
+Applying the same transfer gives every later shift. Summing
+$F_{n+g}(u,w,g)$ over terminals $u$ and $0\le g\le13$ defines $D(n,w)$
+and proves the claimed recurrence. In particular,
+$D(n,5e-n)=C_e(n)-P_e(n)$ in the computed slack range.
+
+The verifier runs through $m=151$, enough for all net widths through
+138. For slack 52 through 83 it checks zero for $64\le n\le138$,
+three consecutive values on every progression modulo 25. For the five
+remaining progressions in the statement it checks the displayed values
+at $t=0,1,2$. The recurrence completes the proof.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{fixed}]
+For $11\le e\le31$, direct evaluation of the same signed vectors at
+$n=3e-30$ gives, in order,
+\[
+\begin{gathered}
+4,2,7,6,14,14,31,34,72,82,171,198,410,478,987,1154,\\
+2388,2794,5897,6986,15796.
+\end{gathered}
+\]
+All later compatible widths with $5e-n\ge52$ give zero, tested in
+the same computation. Smaller slack has already been excluded.
+For $e=32+r+5t$, $0\le r<5$, the proposed last width is $76+3r+25t$.
+The corresponding slack is $84+2r$ and Lemma~\ref{signed} gives a
+positive discrepancy. Ten columns later the slack is at most 82,
+so the discrepancy is zero there and thereafter.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+For $n\ge19$ the excess at level $j$ equals $10j$ plus the following
+entry in residue order:
+\[
+ (20,17,24,21,18,25,22,19,26,23).
+\]
+Theorem~\ref{fixed} gives the listed degrees. At $j=0$ the last
+exceptions are $(30,21,42,33,24,45,36,27,48,39)$. For $j\ge1$ they are
+$50j$ plus $(10,1,32,13,4,35,26,7,38,29)$. All exceed 18.
+Taking the maximum and adding one proves the thresholds. If another
+period $p$ worked on a tail, constituents in the same class modulo
+$\gcd(10,p)$ would agree via infinite intersections with a common
+class modulo $p$. The degrees rule out gcd $1,2,5$. Agreement on
+infinitely many points of each refined class also proves uniqueness
+of the eventual quasipolynomial, even when choosing a larger period.
+\end{proof}
+
+\section{The ten optimal counts}
+For $n\equiv r\bmod10$, $n\ge b_r$, put $t=(n-b_r)/10$. Then
+$A_0(n)=\sum_{i=0}^4c_i\binom{t}{i}$ with the following entries.
+\begin{center}
+\begin{tabular}{rrrrrrr}
+\toprule
+$r$&$b_r$&$c_0$&$c_1$&$c_2$&$c_3$&$c_4$\\
+\midrule
+0&40&176&16&0&0&0\\
+1&31&2&0&0&0&0\\
+2&52&18232&2920&284&16&0\\
+3&43&514&62&2&0&0\\
+4&34&16&0&0&0&0\\
+5&55&59354&10414&1134&70&2\\
+6&46&1662&230&16&0&0\\
+7&37&58&2&0&0&0\\
+8&58&184382&34974&4330&338&16\\
+9&49&5654&820&66&2&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+For example, the last failure has $A_0(48)=154570$ while the polynomial
+gives $153416$. To obtain the table, forget the mark and store the pair
+$(b,d)$ up to simultaneous vertical reflection, giving 842 orbits.
+Keep the minimum prefix cost $V_n$ and the number $F_n$ attaining it
+summed over the orbit. For each representative group outgoing edges by
+target orbit and column weight. Multiply counts by the corresponding
+multiplicity, take minima and add ties. Reflection gives identical
+outgoing multiplicities from either orientation, so no division of the
+final answer occurs. Start with all first columns and take the terminal
+minimum and sum over zero deficits. Deleting the last column proves this
+recursion by induction. The program \texttt{verify.py} computes the
+first five differences of orders zero through four at each $b_r$.
+The degree bound and the established starting points justify the table.
+
+There is also an independent route to the table:
+$V_{40}=V_{30}+23$ and $\Del_{10}^5 F_{68}=0$ hold entrywise.
+Uniform translation commutes with the cost recursion, so the minimizing
+edge sets and terminal selectors repeat with period ten from width 30.
+Thus the fifth differences propagate by the same linear maps as the
+counts. The scalar differences vanish from 68 onward. The 19 remaining
+checks from 49 through 67 and the earlier widths in the table are finite.
+
+\section{Extremal lists and the upper diagonals of the counting polynomials}
+\label{sec:diagonals}
+
+The list decomposition gives information across all excesses at once.
+Fix $\epsilon\in\{0,1\}$, and write
+\[
+ e=17+2k+\epsilon,\qquad L_*=11+3\epsilon+6k,\qquad
+ t=(n-L_*)/10,\qquad c_0=2,\quad c_1=16.
+\]
+In this section, $c_\epsilon$ denotes the leading difference at this
+parity. Use the unique expansion
+\[
+ P_e(L_*+10t)=\sum_{r=0}^k B_{\epsilon,r}(k)\binom{t}{k-r}.
+\]
+
+\begin{theorem}\label{upper-diagonals}
+Among the words counted by $C_e(n)$, the number visiting the core and
+making exactly $k$ nonregular returns is $c_\epsilon\binom{t+k}{k}$
+for $t\ge0$, and zero for $t<0$. In particular $B_{\epsilon,0}(k)=c_\epsilon$.
+For $k\ge1$,
+\[
+ B_{0,1}(k)=50+4k,\qquad B_{1,1}(k)=90+54k.
+\]
+More generally, for any fixed $r\ge0$ and $k\ge r$, the function
+$B_{\epsilon,r}(k)$ agrees with a polynomial in $k$ of degree exactly
+$r$. Its leading coefficient is
+\[
+ \frac{2^r}{r!}
+ \begin{cases}
+ 2 & \epsilon=0,\\
+ 16+11r & \epsilon=1.
+ \end{cases}
+\]
+\end{theorem}
+
+\begin{proof}
+For type $P$, $D$ or $X$, let $p(x)$, $d(x)$ or $u(x)$, respectively,
+enumerate pieces by cost above the minimum of their type, with the
+orientation conventions of Lemma~\ref{pieces}. The slack bounds make
+each coefficient finite. The first four coefficients are
+\[
+\begin{aligned}
+ p(x)&=2+8x+10x^2+24x^3+O(x^4),\\
+ d(x)&=1+x^2+11x^3+O(x^4),\\
+ u(x)&=1+4x+5x^2+12x^3+O(x^4).
+\end{aligned}
+\]
+The supplementary verifier \texttt{second.py} computes these by keeping
+paths at most three above the minimum at their vertex in the proof
+of Lemma~\ref{pieces}. The same replacement argument applies.
+
+Here are all prefixes of costs six and seven up to reflection, with the
+index $i$ of their final marked pair.
+\[
+\begin{array}{ccl}
+ a&i&\text{columns}\\ \hline
+ 6&6&(39,82,91,10)\\
+ 7&2&(93,91,28)\\
+ 7&2&(91,91,28)\\
+ 7&4&(93,82,37,30,84)\\
+ 7&6&(18,164,9,39,82,91,10)
+\end{array}
+\]
+Reading each row backwards, using the first two reversed columns as
+the starting mark, gives the suffixes of costs eleven and twelve.
+The starting index is $17-i$ modulo twenty before choosing orientation.
+The only cost-two return up to reflection reads column 10 from $K_1$
+to $K_6$. The verifier checks these claims by direct transitions, costs
+and distinctness. The multiplicities above show that the lists of
+pieces are exhaustive.
+
+A list with $k$ returns uses only cost-two returns and at most one
+cost-seven end prefix, counting the reversed prefix of a suffix as
+an end prefix. Let $i,h$ be the two end indices in the table. At
+least one is six. With no returns, the shortest join between the ends
+has length $17-i-h\in[5,9]$. Including the two end lengths, this gives
+$11+3\epsilon$ columns. With one return the connection takes
+$(11-i)+1+(11-h)$ columns, six more than before. Each additional
+return costs another six columns, since the gap from index six to
+index one modulo ten is five. All $c_\epsilon$ such lists thus have
+minimum width $L_*$. Distributing the extra groups of ten columns
+proves the exact count in the theorem.
+
+Only lists with $k$ or $k-1$ returns can affect the next coefficient.
+The former contribute $k c_\epsilon$ by Vandermonde's identity.
+Each of the latter contributes one, irrespective of its minimum width.
+Their number is
+\[
+ [x^{2+\epsilon}]p(x)u(x)d(x)^{k-1}
+ =
+ \begin{cases}
+ 50+2k & \epsilon=0,\\
+ 90+38k & \epsilon=1 .
+ \end{cases}
+\]
+This gives the two stated expressions for $B_{\epsilon,1}$.
+
+Now fix $r$ and take $k\ge r$. A contributing list has $k-h$
+returns for some $0\le h\le r$. Its total cost above the sum of the
+piece minima is $2h+\epsilon$. Thus the number $q$ of returns of
+cost greater than two is at most $h$, since each costs at least four.
+Fix the two end pieces and the ordered sequence of these $q$ returns.
+There are finitely many such choices independently of $k$, by the
+cost budget and slack bounds. 
+Put $m=k-h$. In the $q+1$ gaps around the exceptional returns,
+including the two ends, insert blocks of $s_i$ ordinary cost-two
+returns. The $s_i$ are nonnegative and sum to $m-q$.
+For every realization write $\delta=(L-L_*)/10$, an integer by the
+width congruence. Use the pattern with all blocks empty at $k=h+q$
+as a reference, with offset $\delta_0$. This reference is defined
+even when its polynomial degree is below $r$.
+
+The first insertion into gap $i$ changes the offset by a fixed integer
+$\alpha_i$. Further insertions in that gap add six columns each, exactly
+the increase in $L_*$. Other gaps are unaffected since each intervening
+piece has fixed start and end indices modulo ten, even upon reflection.
+Consequently
+\[
+ \delta=\delta_0+\sum_{i=0}^q\alpha_i Y_i,\qquad Y_i={\bf1}_{s_i>0}.
+\]
+The binomial identity of Vandermonde, interpreted as a polynomial
+identity for arbitrary integral shifts, shows that the contribution
+of this list to the coefficient of $\binom{t}{k-r}$ in
+$\binom{t+m-\delta}{m}$ is $\binom{m-\delta}{r-h}$.
+Expand it in $m,Y_0,\ldots,Y_q$, reducing positive powers of $Y_i$
+to $Y_i$. The resulting expression has the form
+\[
+ \sum_{J\subseteq\{0,\ldots,q\}} f_J(m)\prod_{i\in J}Y_i,
+ \qquad \deg f_J\le r-h-|J|,
+\]
+where a negative bound forces the zero polynomial.
+For $|J|\le r-h$ the sum of this indicator product over all allowed
+block sizes is $\binom{m-|J|}{q}$, by first allocating one return
+in each designated gap. Since $m\ge r-h$, the upper argument is
+nonnegative and the expression correctly gives zero if there are
+too few returns. Thus the total
+\[
+ \sum_{|J|\le r-h} f_J(m)\binom{m-|J|}{q}
+\]
+is polynomial for every $k\ge r$, of degree at most $r-h+q\le r$.
+
+Only $q=h$ and $J=\varnothing$ can give degree $r$.
+For these terms $f_\varnothing(m)=\binom{m-\delta_0}{r-h}$.
+For $\epsilon=0$ the number of patterns
+is two, since the $h$ exceptional returns all have cost four.
+For $\epsilon=1$ there are sixteen choices with the extra unit spent
+at an end, and $2\cdot11h$ with one exceptional return of cost five.
+Consequently the leading coefficient is the sum over $0\le h\le r$
+of $2/(h!(r-h)!)$ or $(16+22h)/(h!(r-h)!)$, respectively. These
+positive sums give the claimed coefficients.
+\end{proof}
+
+\section{Minimal recurrences, Hankel determinants and periods modulo integers}
+\label{sec:recurrence}
+The results below are consequences of Theorems~\ref{main} and~\ref{fixed}
+and the signed boundary calculation. We work over the rationals unless
+a modulus is specified. Fix $j\ge0$, set $K=5j+4$, $M=K+1$ and put
+\[
+ B=\begin{cases}48& j=0,\\50j+38&j>0,\end{cases}
+ \qquad R=B+10M.
+\]
+Here $B$ denotes a width, unrelated to the cyclic word of the earlier
+sections. Write $a_n=A_j(n)$, let $P(n)$ denote its eventual
+quasipolynomial continued to every positive width, and put
+$\delta=a_B-P(B)$. Thus $\delta=1154$ for $j=0$, and for $j>0$,
+with $t=2j-2$, we have $\delta=3122+1476t+288\binom{t}{2}$.
+
+\begin{theorem}
+The ordinary generating function $F(z)=\sum_{n\ge1}a_n z^n$ has reduced
+form $N(z)/(1-z^{10})^M$ with $\deg N=R$ and
+$[z^R]N=(-1)^M\delta$. The shortest eventual homogeneous linear
+recurrence with constant coefficients has order $10M$ and monic
+characteristic polynomial $(x^{10}-1)^M$. The last failing output
+index of this recurrence is $R$. The Hankel matrix
+$(a_{1+s+t})_{s,t\ge0}$ has rank $R$, and its leading square of size
+$R$ has determinant
+\[
+ (-1)^{R(R-1)/2}\delta^B(16^{10}-2^{10})^M .
+\]
+\end{theorem}
+\begin{proof}
+Put $Q=(1-z^{10})^M$. In each width class use the first positive
+representative $r\in\{1,\dots,10\}$ and expand $P(r+10t)$ in
+$\binom{t}{i}$. Since
+$\sum_{t\ge0}\binom{t}{i}y^t=y^i/(1-y)^{i+1}$, multiplying the series
+for $P$ by $Q$ gives degree at most $10M$. The correction polynomial
+$\sum_{n=1}^B(a_n-P(n))z^n$ gives the claimed top term after
+multiplication. Only residues 5 and 8 attain degree $K$, with top
+differences 2 and 16. Hence
+\[
+ N(z)\equiv 2z^5+16z^8 \pmod{1-z^{10}}.
+\]
+This cannot vanish at any complex tenth root of unity. Thus the
+denominator is reduced. The reversed coefficient polynomial of any
+eventual recurrence, normalized to constant term one, must multiply
+$F$ into a polynomial, hence must be divisible by $Q$. Conversely the
+coefficients of $QF$ vanish past $R$ and are nonzero at $R$.
+
+Put $C(x)=x^R Q(1/x)$ and $D(x)=x^R N(1/x)$. Then $C$ is monic of
+degree $R$, $\deg D<R$, and $F(1/x)=D(x)/C(x)$. Define
+$\lambda(f)=[x^{R-1}](f\bmod C)$. By division,
+$\lambda(f)=[x^{-1}]f(x)/C(x)$ at infinity. The Hankel entries are
+$\lambda(x^{s+t}D)$. In the monomial basis of $\mathbb C[x]/(C)$ the
+leading square factors as $G$ times the matrix of multiplication by
+$D$, where $G_{s,t}=\lambda(x^{s+t})$. This also proves rank at most
+$R$ for the infinite matrix. The matrix $G$ has ones on its
+antidiagonal and zeros for $s+t<R-1$. At a root $\alpha$ of multiplicity
+$m$ of $C$, multiplication by $D$ modulo $(x-\alpha)^m$ is triangular
+with diagonal $D(\alpha)$. By the Chinese remainder theorem its full
+determinant is
+\[
+ D(0)^B\left(\prod_{\zeta^{10}=1}D(\zeta)\right)^M.
+\]
+Both $B$ and $R$ are even. Therefore $D(0)^B=\delta^B$ and the product
+over tenth roots equals $\prod_{\zeta^{10}=1}\zeta^5(2+16\zeta^3)
+=16^{10}-2^{10}$. This proves the determinant and the lower rank bound.
+\end{proof}
+
+\begin{theorem}
+For $m\ge2$, put $u=m/\gcd(m,2)$. The least eventual period of the
+residues $A_j(n)\bmod m$ is 1 if $u=1$, and otherwise
+\[
+ 10u\prod_{p\mid u,\ p\ {\rm prime}}p^{\lfloor\log_p K\rfloor}.
+\]
+\end{theorem}
+\begin{proof}
+For fixed $j$ the ten excesses are bounded on the tail. By the slack
+bound for $U$, all sufficiently long words visit a mark. Reflection
+interchanges $K_i$ and $K_{i+10}$ at that position, so no such word
+is fixed. Thus $a_n$ is eventually even. The tail of $a_n/2$ has
+integer Newton coefficients in each progression, by taking differences
+at a sufficiently late origin. Comparing $a_n$ modulo $m$ is equivalent
+there to comparing $a_n/2$ modulo $u$.
+
+Suppose $u>1$. The $K$th step-ten difference of this half-count is 1
+on residue 5, 8 on residue 8, and zero elsewhere. Modulo $u$ its
+support is either $\{5\}$ or $\{5,8\}$, neither invariant under a
+nonzero translation modulo ten. Thus every period has the form $10s$.
+By Vandermonde's identity a shift by $s$ preserves all constituents
+if $u\mid\binom{s}{i}$ for $1\le i\le K$. Conversely the constituent
+on residue 5 has highest Newton coefficient one. The difference under
+translation by $s$ has all Newton coefficients zero modulo $u$, by
+taking successive forward differences on a tail. Comparing coefficients
+from degree $K-1$ down to zero gives these divisibilities successively.
+
+For $p^a\parallel u$, put $b=\lfloor\log_p K\rfloor$.
+The identity $i\binom{s}{i}=s\binom{s-1}{i-1}$ proves sufficiency of
+$v_p(s)\ge a+b$. For necessity let $i=p^{\min(v_p(s),b)}$. For
+$1\le h<i$ one has $v_p(s-h)=v_p(h)$, so
+$\binom{s-1}{i-1}$ is a $p$-adic unit. Hence
+$v_p(s)-\min(v_p(s),b)\ge a$, proving necessity. Combining the
+prime powers gives the formula.
+\end{proof}
+
+The independent verifier \texttt{Recurrence.cjs} constructs states
+using $0\le d_i\le d_i(0,b)$: choose the preceding digit
+$d_i(0,b)-d_i$ to realize any such deficit. It checks the first three
+layers through width 598 and the determinants modulo 1009, 10007 and
+65537. For $j=0$ it compares periods for moduli 2 through 10 on 50
+consecutive tail terms. The monic order-50 recurrence propagates
+agreement of two translated tails and its invertible constant term
+propagates agreement backwards within the tail.
+
+
+\subsection{Exact onset of periodicity modulo every integer}
+Let $L_j(m)$ be the least positive width from which $A_j$ is periodic
+modulo $m\ge2$. Allow any positive period.
+
+\begin{theorem}
+Every eventual period works from $L_j(m)$ onwards. For all $j\ge0$,
+\[
+ L_j(2)=30j+46-6(j\bmod 2).
+\]
+For $m>2$, $L_0(m)=46$ if $m\mid1154$, and $49$ otherwise.
+For $j\ge1$, set $x=j-1$, $D=3122+2664x+576x^2$ and $E=324+128x$.
+Then for $m>2$,
+\[
+ L_j(m)=50j+
+ \begin{cases}
+ 39 & m\nmid D,\\
+ 36 & m\mid D,\ m\nmid E,\\
+ 33 & m\mid D,\ m\mid E.
+ \end{cases}
+\]
+The last case occurs exactly for $j\equiv449\pmod{1109}$ and
+$m\in\{1109,2218\}$.
+\end{theorem}
+
+\begin{proof}
+Write $H=\Delta_{10}^{5j+5}A_j$. For any eventual period $p$,
+periodicity from $N$ implies $H$ is periodic there modulo $m$.
+Since $H$ is eventually zero it must vanish modulo $m$ throughout
+that range. Conversely, if $H$ vanishes modulo $m$ from $N$, put
+$g(n)=A_j(n+p)-A_j(n)$. Then $\Delta_{10}^{5j+5}g$ vanishes there
+modulo $m$, and $g$ is eventually zero modulo $m$. Descend one
+difference at a time: a sequence eventually zero modulo $m$ with
+zero step-ten difference from $N$ is zero modulo $m$ from $N$.
+This proves the equivalence and independence of the chosen period.
+
+At the last exceptional width of each residue, $H$ equals the
+discrepancy times $(-1)^{5j+5}$. For $j=0$ the two latest such widths
+are 48 and 45, with coprime discrepancies 1154 and 987. For $j>0$
+the three latest are $50j+38,50j+35,50j+32$, with discrepancies
+$D,E,F=202+96x$, respectively. Now $3E-4F=164$.
+Modulo $32x+81$, $32^2 D$ is congruent to $64\cdot1109$ by
+substitution. Since $D\equiv2\pmod4$ and $E=4(32x+81)$,
+the odd part of $\gcd(D,E)$ divides the prime 1109, coprime to 164.
+Thus $\gcd(D,E,F)=2$. Solving $32x+81\equiv0\pmod{1109}$
+gives $x\equiv448$, which also makes $D$ zero modulo 1109.
+This proves the claims for $m>2$.
+
+For parity, pair labelings by reflection across the middle row.
+Only fixed labelings contribute. Restrict each column to
+$(a,b,c,b,a)$ and let $S(n)$ be the minimum weight under this
+restriction. The finite check in \texttt{parity7.py} gives, for $n\ge20$,
+\[
+ 3S(n)-7n=3+((-n)\bmod3).
+\]
+When $3\mid n$, the number attaining $S(n)$ is odd exactly for
+$n\equiv9\pmod{12}$. Indeed the same deficit recurrence restricted
+to 27 columns has 89 states. At each state retain the minimum cost
+$v$ and the parity of its multiplicity, including reachable states
+of even multiplicity. The complete vectors with costs normalized
+to $3v-7n$ coincide at 20 and 68. Each edge of weight $w$ adds
+$3w-7$ to normalized cost, so equality propagates forever. Checking
+the terminal assertions on one block of 48 widths suffices.
+
+Write $n=30j+s$. For $s>48$, the bound
+$3(\gamma(n)+j)-7n\le(78-s)/10<3$ excludes fixed labelings.
+For $39\le s\le48$ this integer is at most 3, so only equality
+with $3\mid n$ can contribute. Substituting the minimum formula
+gives equality at $s=39,42,45,48$ among those multiples of three.
+The congruence $n\equiv9\pmod{12}$ selects 45 for even $j$ and
+39 for odd $j$. These are the last odd terms, proving the result.
+\end{proof}
+
+\section{Reproducibility and scope}
+Run \texttt{python -B reproduce.py} with Python 3.12 and Lean 4.33.1.
+The integer verifiers reconstruct their graphs. To reproduce the extended
+checks, pass \texttt{--levels 7}. In a separate run,
+\texttt{python -B near.py --levels 7 --export} produces the table
+used by \texttt{count.py}. For each vertex store counts at offsets
+$0,\ldots,6$ above its minimum. Omission of a more expensive prefix is
+safe because the same suffix is available to a prefix saving at least
+seven units. This computation checks the first seven levels through
+width 738, including 648 complete difference windows for the diagonal
+law through order 17. These checks supplement the proofs. The Lean theorem \texttt{Grid.count\_formula} derives the width-49 threshold from three finite obligations: the cost shift, the vanishing
+vector difference and agreement with the first 117 scalar counts.
+It uses the unreflected state graph. Its proof derives the recurrence
+from lists of words and establishes that the accepted words enumerate
+the feasible grids without repetition. The theorem \texttt{Fast.formula} reduces those hypotheses to
+the dynamic recurrence for minimum-and-count pairs, allowing empty
+states in the initial layers. The modules \texttt{Encoding.lean} and
+\texttt{Enumeration.lean} prove that filtering the ternary keys
+enumerates every state exactly once and preserves the predecessor and
+terminal lists up to permutation. In \texttt{Numeric.lean},
+\texttt{Grid.Encoding.answer\_spec} identifies the numeric recurrence
+with the minimum and multiplicity over accepted words at every width.
+The theorem \texttt{Grid.Encoding.from\_table} reduces the width-49
+claim to local row checks and the three numerical identities. The file
+\texttt{rows-v4.json} supplies candidate rows, independently recomputed
+by \texttt{python -B rows.py --check}. The generated Lean constants
+in \texttt{Packed.lean} are checked in the kernel for initialization,
+cost drift, the fifth difference, and all 117 terminal counts. For a
+zero last column, a target key $k<243$ has the unique predecessor
+$243(242-k)$. The kernel verifies all $243\cdot117$ transitions of this
+form. For the remaining $1352\cdot117$ transitions,
+\texttt{Backward.lean} proves equality of the generated and specified
+predecessor lists. The kernel checks all 117 widths in parallel using
+32-bit fields of natural numbers. Each source contributes at most
+$2^{21}-1$ per field and there are at most 1595 sources, so no sum
+carries into the next field. The theorem
+\texttt{Grid.Encoding.unconditional\_count} proves the optimal count
+formula directly for grids, with no outstanding certificate hypotheses.
+In the same namespace, \texttt{exact\_difference\_criterion} proves
+that for positive $p$ and nonnegative integers $N,d$,
+\[
+  (\forall n\ge N,\ \Delta_p^d A_0(n)=0)
+  \quad\Longleftrightarrow\quad
+  10\mid p,\quad N\ge49,\quad d\ge5 .
+\]
+Here $\Delta_p f(n)=f(n+p)-f(n)$. The fourth difference at step ten
+takes values 16 and 2 on residues 8 and 5 respectively and vanishes
+elsewhere on this tail. The fifth difference at width 48 is $-1154$.
+The executable \texttt{Replay.lean} and \texttt{check\_incoming.py}
+provide independent runtime checks.
+The file \texttt{Layer7.lean} proves the modular onset for $j=0$
+and a general difference criterion conditional on the leading
+differences and the final exception. For positive layers, \texttt{Modular7.lean} and
+\texttt{Reflection7.lean} prove the onset rules conditional on terminal
+differences and reflection data respectively. These inputs rely on
+the paper proof, including \texttt{signed.py} and \texttt{parity7.py}.
+The signed transfer propagation and parts of the threshold
+arithmetic are also formalized. The decomposition, the diagonal theorem
+and the graph calculations remain computer-assisted or ordinary paper
+arguments. The research and writing were assisted by AI systems, including separate
+proof and adversarial review sessions. This draft awaits human review.
+
+\begin{thebibliography}{9}
+\bibitem{lee} J.-Y. Lee and C.-A. Liu, The integer $\{2\}$-domination
+number of grids, \href{https://arxiv.org/abs/2502.00134}{arXiv:2502.00134} (2025).
+\bibitem{open} C. Fang, Exact integer domination on three- and five-row
+strips, \href{https://hexagonmath.org/pdf/2612.00870v1}{Hexagon 2612.00870v1} (2026).
+\bibitem{cyl} C. Fang, Integer $\{2\}$-domination on five-row cylinders,
+\href{https://hexagonmath.org/pdf/2611.01344v1}{Hexagon 2611.01344v1} (2026).
+\bibitem{mertens} S. Mertens, Domination polynomials of the grid,
+the cylinder, the torus, and the king graph, J. Integer Seq. 27
+(2024), Article 24.7.6.
+\bibitem{krs} D. Krieger, N. Rampersad and J. Shallit, Finding the
+growth rate of a regular language in polynomial time,
+\href{https://arxiv.org/abs/0711.4990}{arXiv:0711.4990} (2007).
+\bibitem{stanley} R. P. Stanley, Combinatorial reciprocity theorems,
+Adv. Math. 14 (1974), 194--253.
+\end{thebibliography}
+\end{document}
+

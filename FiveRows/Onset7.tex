@@ -1,0 +1,72 @@
+
+\subsection{Exact onset of periodicity modulo every integer}
+Let $L_j(m)$ be the least positive width from which $A_j$ is periodic
+modulo $m\ge2$. Allow any positive period.
+
+\begin{theorem}
+Every eventual period works from $L_j(m)$ onwards. For all $j\ge0$,
+\[
+ L_j(2)=30j+46-6(j\bmod 2).
+\]
+For $m>2$, $L_0(m)=46$ if $m\mid1154$, and $49$ otherwise.
+For $j\ge1$, set $x=j-1$, $D=3122+2664x+576x^2$ and $E=324+128x$.
+Then for $m>2$,
+\[
+ L_j(m)=50j+
+ \begin{cases}
+ 39 & m\nmid D,\\
+ 36 & m\mid D,\ m\nmid E,\\
+ 33 & m\mid D,\ m\mid E.
+ \end{cases}
+\]
+The last case occurs exactly for $j\equiv449\pmod{1109}$ and
+$m\in\{1109,2218\}$.
+\end{theorem}
+
+\begin{proof}
+Write $H=\Delta_{10}^{5j+5}A_j$. For any eventual period $p$,
+periodicity from $N$ implies $H$ is periodic there modulo $m$.
+Since $H$ is eventually zero it must vanish modulo $m$ throughout
+that range. Conversely, if $H$ vanishes modulo $m$ from $N$, put
+$g(n)=A_j(n+p)-A_j(n)$. Then $\Delta_{10}^{5j+5}g$ vanishes there
+modulo $m$, and $g$ is eventually zero modulo $m$. Descend one
+difference at a time: a sequence eventually zero modulo $m$ with
+zero step-ten difference from $N$ is zero modulo $m$ from $N$.
+This proves the equivalence and independence of the chosen period.
+
+At the last exceptional width of each residue, $H$ equals the
+discrepancy times $(-1)^{5j+5}$. For $j=0$ the two latest such widths
+are 48 and 45, with coprime discrepancies 1154 and 987. For $j>0$
+the three latest are $50j+38,50j+35,50j+32$, with discrepancies
+$D,E,F=202+96x$, respectively. Now $3E-4F=164$.
+Modulo $32x+81$, $32^2 D$ is congruent to $64\cdot1109$ by
+substitution. Since $D\equiv2\pmod4$ and $E=4(32x+81)$,
+the odd part of $\gcd(D,E)$ divides the prime 1109, coprime to 164.
+Thus $\gcd(D,E,F)=2$. Solving $32x+81\equiv0\pmod{1109}$
+gives $x\equiv448$, which also makes $D$ zero modulo 1109.
+This proves the claims for $m>2$.
+
+For parity, pair labelings by reflection across the middle row.
+Only fixed labelings contribute. Restrict each column to
+$(a,b,c,b,a)$ and let $S(n)$ be the minimum weight under this
+restriction. The finite check in \texttt{parity7.py} gives, for $n\ge20$,
+\[
+ 3S(n)-7n=3+((-n)\bmod3).
+\]
+When $3\mid n$, the number attaining $S(n)$ is odd exactly for
+$n\equiv9\pmod{12}$. Indeed the same deficit recurrence restricted
+to 27 columns has 89 states. At each state retain the minimum cost
+$v$ and the parity of its multiplicity, including reachable states
+of even multiplicity. The complete vectors with costs normalized
+to $3v-7n$ coincide at 20 and 68. Each edge of weight $w$ adds
+$3w-7$ to normalized cost, so equality propagates forever. Checking
+the terminal assertions on one block of 48 widths suffices.
+
+Write $n=30j+s$. For $s>48$, the bound
+$3(\gamma(n)+j)-7n\le(78-s)/10<3$ excludes fixed labelings.
+For $39\le s\le48$ this integer is at most 3, so only equality
+with $3\mid n$ can contribute. Substituting the minimum formula
+gives equality at $s=39,42,45,48$ among those multiples of three.
+The congruence $n\equiv9\pmod{12}$ selects 45 for even $j$ and
+39 for odd $j$. These are the last odd terms, proving the result.
+\end{proof}

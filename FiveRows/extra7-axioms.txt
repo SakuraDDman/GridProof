@@ -1,0 +1,6 @@
+'Grid.Encoding.Layers.Profile.exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.Encoding.Layers.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.Encoding.Layers.mod_start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.Encoding.Layers.optimal_period_onset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.Encoding.Layers.EndData.exists_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.Encoding.Layers.Reflect.onset' depends on axioms: [propext, Quot.sound]

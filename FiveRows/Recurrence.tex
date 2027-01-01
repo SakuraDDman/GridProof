@@ -1,0 +1,110 @@
+\section{Minimal recurrences, Hankel determinants and periods modulo integers}
+\label{sec:recurrence}
+The results below are consequences of Theorems~\ref{main} and~\ref{fixed}
+and the signed boundary calculation. We work over the rationals unless
+a modulus is specified. Fix $j\ge0$, set $K=5j+4$, $M=K+1$ and put
+\[
+ B=\begin{cases}48& j=0,\\50j+38&j>0,\end{cases}
+ \qquad R=B+10M.
+\]
+Here $B$ denotes a width, unrelated to the cyclic word of the earlier
+sections. Write $a_n=A_j(n)$, let $P(n)$ denote its eventual
+quasipolynomial continued to every positive width, and put
+$\delta=a_B-P(B)$. Thus $\delta=1154$ for $j=0$, and for $j>0$,
+with $t=2j-2$, we have $\delta=3122+1476t+288\binom{t}{2}$.
+
+\begin{theorem}
+The ordinary generating function $F(z)=\sum_{n\ge1}a_n z^n$ has reduced
+form $N(z)/(1-z^{10})^M$ with $\deg N=R$ and
+$[z^R]N=(-1)^M\delta$. The shortest eventual homogeneous linear
+recurrence with constant coefficients has order $10M$ and monic
+characteristic polynomial $(x^{10}-1)^M$. The last failing output
+index of this recurrence is $R$. The Hankel matrix
+$(a_{1+s+t})_{s,t\ge0}$ has rank $R$, and its leading square of size
+$R$ has determinant
+\[
+ (-1)^{R(R-1)/2}\delta^B(16^{10}-2^{10})^M .
+\]
+\end{theorem}
+\begin{proof}
+Put $Q=(1-z^{10})^M$. In each width class use the first positive
+representative $r\in\{1,\dots,10\}$ and expand $P(r+10t)$ in
+$\binom{t}{i}$. Since
+$\sum_{t\ge0}\binom{t}{i}y^t=y^i/(1-y)^{i+1}$, multiplying the series
+for $P$ by $Q$ gives degree at most $10M$. The correction polynomial
+$\sum_{n=1}^B(a_n-P(n))z^n$ gives the claimed top term after
+multiplication. Only residues 5 and 8 attain degree $K$, with top
+differences 2 and 16. Hence
+\[
+ N(z)\equiv 2z^5+16z^8 \pmod{1-z^{10}}.
+\]
+This cannot vanish at any complex tenth root of unity. Thus the
+denominator is reduced. The reversed coefficient polynomial of any
+eventual recurrence, normalized to constant term one, must multiply
+$F$ into a polynomial, hence must be divisible by $Q$. Conversely the
+coefficients of $QF$ vanish past $R$ and are nonzero at $R$.
+
+Put $C(x)=x^R Q(1/x)$ and $D(x)=x^R N(1/x)$. Then $C$ is monic of
+degree $R$, $\deg D<R$, and $F(1/x)=D(x)/C(x)$. Define
+$\lambda(f)=[x^{R-1}](f\bmod C)$. By division,
+$\lambda(f)=[x^{-1}]f(x)/C(x)$ at infinity. The Hankel entries are
+$\lambda(x^{s+t}D)$. In the monomial basis of $\mathbb C[x]/(C)$ the
+leading square factors as $G$ times the matrix of multiplication by
+$D$, where $G_{s,t}=\lambda(x^{s+t})$. This also proves rank at most
+$R$ for the infinite matrix. The matrix $G$ has ones on its
+antidiagonal and zeros for $s+t<R-1$. At a root $\alpha$ of multiplicity
+$m$ of $C$, multiplication by $D$ modulo $(x-\alpha)^m$ is triangular
+with diagonal $D(\alpha)$. By the Chinese remainder theorem its full
+determinant is
+\[
+ D(0)^B\left(\prod_{\zeta^{10}=1}D(\zeta)\right)^M.
+\]
+Both $B$ and $R$ are even. Therefore $D(0)^B=\delta^B$ and the product
+over tenth roots equals $\prod_{\zeta^{10}=1}\zeta^5(2+16\zeta^3)
+=16^{10}-2^{10}$. This proves the determinant and the lower rank bound.
+\end{proof}
+
+\begin{theorem}
+For $m\ge2$, put $u=m/\gcd(m,2)$. The least eventual period of the
+residues $A_j(n)\bmod m$ is 1 if $u=1$, and otherwise
+\[
+ 10u\prod_{p\mid u,\ p\ {\rm prime}}p^{\lfloor\log_p K\rfloor}.
+\]
+\end{theorem}
+\begin{proof}
+For fixed $j$ the ten excesses are bounded on the tail. By the slack
+bound for $U$, all sufficiently long words visit a mark. Reflection
+interchanges $K_i$ and $K_{i+10}$ at that position, so no such word
+is fixed. Thus $a_n$ is eventually even. The tail of $a_n/2$ has
+integer Newton coefficients in each progression, by taking differences
+at a sufficiently late origin. Comparing $a_n$ modulo $m$ is equivalent
+there to comparing $a_n/2$ modulo $u$.
+
+Suppose $u>1$. The $K$th step-ten difference of this half-count is 1
+on residue 5, 8 on residue 8, and zero elsewhere. Modulo $u$ its
+support is either $\{5\}$ or $\{5,8\}$, neither invariant under a
+nonzero translation modulo ten. Thus every period has the form $10s$.
+By Vandermonde's identity a shift by $s$ preserves all constituents
+if $u\mid\binom{s}{i}$ for $1\le i\le K$. Conversely the constituent
+on residue 5 has highest Newton coefficient one. The difference under
+translation by $s$ has all Newton coefficients zero modulo $u$, by
+taking successive forward differences on a tail. Comparing coefficients
+from degree $K-1$ down to zero gives these divisibilities successively.
+
+For $p^a\parallel u$, put $b=\lfloor\log_p K\rfloor$.
+The identity $i\binom{s}{i}=s\binom{s-1}{i-1}$ proves sufficiency of
+$v_p(s)\ge a+b$. For necessity let $i=p^{\min(v_p(s),b)}$. For
+$1\le h<i$ one has $v_p(s-h)=v_p(h)$, so
+$\binom{s-1}{i-1}$ is a $p$-adic unit. Hence
+$v_p(s)-\min(v_p(s),b)\ge a$, proving necessity. Combining the
+prime powers gives the formula.
+\end{proof}
+
+The independent verifier \texttt{Recurrence.cjs} constructs states
+using $0\le d_i\le d_i(0,b)$: choose the preceding digit
+$d_i(0,b)-d_i$ to realize any such deficit. It checks the first three
+layers through width 598 and the determinants modulo 1009, 10007 and
+65537. For $j=0$ it compares periods for moduli 2 through 10 on 50
+consecutive tail terms. The monic order-50 recurrence propagates
+agreement of two translated tails and its invertible constant term
+propagates agreement backwards within the tail.
